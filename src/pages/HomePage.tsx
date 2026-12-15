@@ -3,7 +3,7 @@ import {
   ArrowRight,
   CheckCircle2,
   Earth,
-  LayoutGrid,
+  MapPin,
   Play,
   ShieldCheck,
 } from 'lucide-react';
@@ -34,17 +34,20 @@ export function HomePage() {
     { src: SITE_IMAGES.corridor, alt: 'Global maritime corridor' },
   ];
 
+  const leadCategory = HOME_CATEGORIES[0];
+  const wideCategory = HOME_CATEGORIES[1];
+  const secondaryCategories = HOME_CATEGORIES.slice(2);
+
   return (
     <>
-      {/* 1. ATMOSPHERIC DARK-TO-INDIGO-TO-WHITE HERO MATCHING TEMPLATE */}
+      {/* 1. HERO — FULL-BLEED ATMOSPHERIC DARK-TO-INDIGO SHOWCASE */}
       <section
-        className="relative overflow-hidden text-white"
+        className="relative flex min-h-[640px] w-full items-center overflow-hidden text-white"
         style={{
           background:
             'linear-gradient(180deg, #0A0B10 0%, #0A0B10 46%, #4537B8 78%, #9D91FA 91%, #FFFFFF 100%)',
         }}
       >
-        {/* Subtle real maritime vessel depth layered quietly behind dark gradient */}
         <div className="pointer-events-none absolute inset-0 opacity-20 mix-blend-luminosity">
           <img
             src={SITE_IMAGES.hero}
@@ -53,6 +56,7 @@ export function HomePage() {
             className="h-full w-full object-cover object-center"
           />
         </div>
+        <div className="arch-grid-dark pointer-events-none absolute inset-0 opacity-60" aria-hidden="true" />
         <div
           className="pointer-events-none absolute inset-0"
           style={{
@@ -62,11 +66,10 @@ export function HomePage() {
           aria-hidden="true"
         />
 
-        <div className="relative mx-auto max-w-[1280px] px-4 pt-14 pb-12 sm:px-6 md:pt-20 md:pb-14 lg:px-8">
+        <div className="relative mx-auto w-full max-w-[1280px] px-4 pt-16 pb-14 sm:px-6 md:pt-20 md:pb-16 lg:px-8">
           <div className="grid items-start gap-10 lg:grid-cols-12">
-            {/* Left stacked bold headline */}
             <div className="lg:col-span-7">
-              <p className="text-xs font-semibold tracking-wide text-white/75">
+              <p className="text-xs font-semibold tracking-[0.16em] uppercase text-white/75">
                 FBR &amp; PSW Registered Trading House · Karachi, Pakistan
               </p>
 
@@ -78,9 +81,8 @@ export function HomePage() {
               </h1>
             </div>
 
-            {/* Right supporting summary + dual CTAs */}
             <div className="lg:col-span-5 lg:pt-8">
-              <p className="max-w-md text-base leading-relaxed text-white/80">
+              <p className="max-w-md text-base leading-relaxed text-white/85">
                 Exporting Pakistan’s finest textiles, non-woven bags, and commodities
                 worldwide—while importing reliable machinery and essential goods from China.
               </p>
@@ -106,8 +108,7 @@ export function HomePage() {
             </div>
           </div>
 
-          {/* Bottom White Transition Bar: Real Mahazna Credibility + 3 Square Previews */}
-          <div className="mt-16 flex flex-col items-start justify-between gap-8 pt-6 md:mt-24 lg:flex-row lg:items-end">
+          <div className="mt-16 flex flex-col items-start justify-between gap-8 pt-6 md:mt-20 lg:flex-row lg:items-end">
             <div className="flex flex-wrap items-center gap-4 text-[#111318]">
               <div className="flex -space-x-2.5">
                 {heroPreviewThumbs.map((thumb) => (
@@ -155,75 +156,65 @@ export function HomePage() {
         </div>
       </section>
 
-      {/* 2. EDITORIAL ABOUT US / OVERVIEW SECTION MATCHING TEMPLATE */}
-      <section className="mx-auto max-w-[1280px] px-4 py-20 sm:px-6 lg:px-8 lg:py-28">
-        <Reveal>
-          <span className="inline-flex items-center gap-2 rounded-lg border border-[#E6E8EF] bg-[#F5F6FA] px-3 py-1.5 text-[11px] font-semibold uppercase tracking-[0.14em] text-[#111318]">
-            <LayoutGrid className="h-3.5 w-3.5 text-[#6251E8]" aria-hidden="true" />
-            <span>About Us</span>
-          </span>
-        </Reveal>
+      {/* 2. ABOUT US — EDITORIAL SPLIT + ARCHITECTURAL PHOTO COLLAGE (SAME FULL SCALE) */}
+      <section className="arch-grid relative flex min-h-[640px] w-full items-center border-t border-[#E6E8EF] bg-white py-20 lg:py-24">
+        <div
+          className="pointer-events-none absolute top-0 right-0 h-[360px] w-[520px] opacity-40"
+          style={{
+            background:
+              'radial-gradient(circle at 80% 20%, rgba(98, 81, 232, 0.12), transparent 70%)',
+          }}
+          aria-hidden="true"
+        />
 
-        <div className="mt-8 grid items-start gap-12 lg:grid-cols-12">
-          {/* Left column: Headline + Dot matrix + Circular lockup */}
-          <Reveal className="lg:col-span-6">
-            <h2 className="font-display text-3xl font-bold leading-[1.1] tracking-[-0.03em] text-[#111318] sm:text-5xl">
-              Your Strategic Partner in{' '}
-              <span className="text-[#6251E8]">International Trade.</span>
-            </h2>
+        <div className="relative mx-auto w-full max-w-[1280px] px-4 sm:px-6 lg:px-8">
+          <div className="grid items-center gap-12 lg:grid-cols-12 lg:gap-16">
+            {/* Left Editorial Narrative */}
+            <Reveal className="lg:col-span-6">
+              <div className="flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.18em] text-[#6251E8]">
+                <span className="font-mono tabular-nums">01</span>
+                <span className="h-[1px] w-8 bg-[#6251E8]" aria-hidden="true" />
+                <span>About Us</span>
+              </div>
 
-            <div className="dot-matrix mt-10 h-20 w-48" aria-hidden="true" />
+              <h2 className="mt-5 font-display text-3xl font-bold leading-[1.08] tracking-[-0.03em] text-[#111318] sm:text-5xl">
+                Your Strategic Partner in{' '}
+                <span className="text-[#6251E8]">International Trade.</span>
+              </h2>
 
-            <div className="mt-10 flex items-center gap-4">
-              <img
-                src="/images/textiles-fabrics.jpg"
-                alt="Pakistani export textiles"
-                className="h-14 w-14 shrink-0 rounded-full border border-[#E6E8EF] object-cover"
-              />
-              <p className="max-w-xs text-sm leading-relaxed text-[#646873]">
-                {COMPANY.tagline}
+              <p className="mt-6 text-base font-medium leading-relaxed text-[#111318] sm:text-lg">
+                Based in Karachi, Pakistan, Mahazna International bridges global buyers with
+                verified manufacturers across textiles, packaging, commodities, and industrial
+                machinery.
               </p>
-            </div>
-          </Reveal>
 
-          {/* Right column: Lead statement + Why Mahazna */}
-          <Reveal delay={0.08} className="lg:col-span-6 lg:pl-8">
-            <p className="font-display text-lg font-semibold leading-relaxed text-[#111318] sm:text-xl">
-              Based in Karachi, Pakistan, Mahazna International bridges global buyers with verified
-              manufacturers across textiles, packaging, commodities, and industrial machinery.
-            </p>
-
-            <div className="mt-12 border-t border-[#E6E8EF] pt-10">
-              <h3 className="font-display text-2xl font-bold text-[#111318]">
-                Why Mahazna International?
-              </h3>
-              <p className="mt-3 text-base leading-relaxed text-[#646873]">
+              <p className="mt-4 text-sm leading-relaxed text-[#646873] sm:text-base">
                 Whether you are sourcing export-grade textiles and eco-friendly packaging from
                 Pakistan or importing industrial machinery and raw materials from China, we manage
                 sourcing, quality control, and logistics under one roof.
               </p>
 
-              <div className="mt-8 grid gap-6 sm:grid-cols-2">
-                <div className="rounded-2xl border border-[#E6E8EF] bg-[#F5F6FA] p-5">
-                  <p className="text-xs font-semibold uppercase tracking-wider text-[#6251E8]">
+              <div className="mt-9 grid gap-7 border-t border-[#E6E8EF] pt-8 sm:grid-cols-2">
+                <div>
+                  <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#6251E8]">
                     Global Supply
                   </p>
-                  <h4 className="mt-1.5 font-display text-lg font-bold text-[#111318]">
+                  <h3 className="mt-1.5 font-display text-lg font-bold text-[#111318]">
                     Pakistan Exports
-                  </h4>
+                  </h3>
                   <p className="mt-1.5 text-sm leading-relaxed text-[#646873]">
                     Export-grade textiles, non-woven bags, and agro/industrial commodities shipped
                     worldwide.
                   </p>
                 </div>
 
-                <div className="rounded-2xl border border-[#E6E8EF] bg-[#F5F6FA] p-5">
-                  <p className="text-xs font-semibold uppercase tracking-wider text-[#6251E8]">
+                <div>
+                  <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#6251E8]">
                     Local Distribution
                   </p>
-                  <h4 className="mt-1.5 font-display text-lg font-bold text-[#111318]">
+                  <h3 className="mt-1.5 font-display text-lg font-bold text-[#111318]">
                     China Imports
-                  </h4>
+                  </h3>
                   <p className="mt-1.5 text-sm leading-relaxed text-[#646873]">
                     Vetted machinery, spare parts, raw materials, and commercial goods imported
                     directly from China.
@@ -231,67 +222,182 @@ export function HomePage() {
                 </div>
               </div>
 
-              <div className="mt-8 flex flex-wrap items-center gap-4">
+              <div className="mt-9 flex flex-wrap items-center gap-5">
                 <Link
                   to="/about"
-                  className="inline-flex items-center gap-2 rounded-full bg-[#111318] px-6 py-3 text-sm font-semibold text-white whitespace-nowrap transition-colors hover:bg-[#6251E8]"
+                  className="inline-flex items-center gap-2 rounded-full bg-[#111318] px-7 py-3.5 text-sm font-semibold text-white whitespace-nowrap transition-colors hover:bg-[#6251E8]"
                 >
                   <span>About Mahazna International</span>
                   <ArrowRight className="h-4 w-4" aria-hidden="true" />
                 </Link>
+                <span className="text-xs font-medium text-[#646873]">{COMPANY.tagline}</span>
               </div>
-            </div>
-          </Reveal>
+            </Reveal>
+
+            {/* Right Architectural Photo Collage */}
+            <Reveal delay={0.08} className="lg:col-span-6">
+              <div className="relative pb-8 sm:pb-12 sm:pl-6">
+                <div
+                  className="dot-matrix pointer-events-none absolute -top-6 -right-4 h-40 w-40 opacity-80"
+                  aria-hidden="true"
+                />
+
+                <div className="card-zoom relative overflow-hidden rounded-3xl border border-[#E6E8EF] bg-[#0A0B10] shadow-xl">
+                  <SafeImage
+                    src="/images/corridor-trade.jpg"
+                    alt="International container shipping corridor managed by Mahazna International"
+                    className="aspect-[16/11] w-full"
+                  />
+                  <div
+                    className="absolute inset-0 bg-gradient-to-t from-[#0A0B10]/85 via-[#0A0B10]/20 to-transparent"
+                    aria-hidden="true"
+                  />
+                  <div className="absolute inset-x-6 bottom-6 flex flex-wrap items-end justify-between gap-4 text-white">
+                    <div>
+                      <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#9D8FFF]">
+                        Karachi Headquarters
+                      </p>
+                      <p className="mt-1 font-display text-lg font-bold">
+                        FBR &amp; PSW Registered Trading House
+                      </p>
+                    </div>
+                    <span className="inline-flex items-center gap-1.5 text-xs font-medium text-white/80">
+                      <MapPin className="h-3.5 w-3.5 text-[#9D8FFF]" aria-hidden="true" />
+                      <span>F.B. Area, Karachi</span>
+                    </span>
+                  </div>
+                </div>
+
+                {/* Staggered Secondary Inset Visual */}
+                <div className="mt-5 grid grid-cols-12 gap-4 sm:-mt-10 sm:mr-6 sm:ml-0">
+                  <div className="card-zoom relative col-span-7 overflow-hidden rounded-2xl border-4 border-white bg-white shadow-lg">
+                    <SafeImage
+                      src="/images/textiles-fabrics.jpg"
+                      alt="Certified Pakistani textile fabrics"
+                      className="aspect-[16/10] w-full"
+                    />
+                  </div>
+                  <div className="col-span-5 flex flex-col justify-between rounded-2xl border border-[#E6E8EF] bg-white p-5 shadow-lg">
+                    <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#6251E8]">
+                      Trade Model
+                    </p>
+                    <div>
+                      <p className="font-display text-xl font-bold text-[#111318]">Two-Way</p>
+                      <p className="mt-1 text-xs leading-relaxed text-[#646873]">
+                        Export management &amp; direct factory procurement under one roof.
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </Reveal>
+          </div>
         </div>
       </section>
 
-      {/* 3. MIST CONTAINER: CORE TRADE PILLARS (01 — Title STYLE FROM TEMPLATE) */}
-      <section className="mx-auto max-w-[1280px] px-4 sm:px-6 lg:px-8">
-        <div className="rounded-[32px] bg-[#F5F6FA] px-6 py-16 sm:px-12 lg:py-20">
-          <Reveal>
-            <span className="inline-flex items-center gap-2 rounded-lg border border-[#E6E8EF] bg-white px-3 py-1.5 text-[11px] font-semibold uppercase tracking-[0.14em] text-[#111318]">
-              <LayoutGrid className="h-3.5 w-3.5 text-[#6251E8]" aria-hidden="true" />
-              <span>Core Trade Pillars</span>
-            </span>
+      {/* 3. CORE TRADE PILLARS — ASYMMETRIC ARCHITECTURAL BENTO (FULL-BLEED SCALE) */}
+      <section
+        className="relative flex min-h-[640px] w-full items-center overflow-hidden border-t border-[#E6E8EF] py-20 lg:py-24"
+        style={{
+          background: 'linear-gradient(135deg, #F5F4FE 0%, #F7F8FC 55%, #EEF0FA 100%)',
+        }}
+      >
+        <div className="dot-matrix pointer-events-none absolute inset-0 opacity-50" aria-hidden="true" />
 
-            <div className="mt-6 grid items-end gap-8 lg:grid-cols-12">
+        <div className="relative mx-auto w-full max-w-[1280px] px-4 sm:px-6 lg:px-8">
+          <Reveal>
+            <div className="grid items-end gap-8 lg:grid-cols-12">
               <div className="lg:col-span-7">
-                <h2 className="font-display text-3xl font-bold leading-[1.1] tracking-[-0.03em] text-[#111318] sm:text-5xl">
+                <div className="flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.18em] text-[#6251E8]">
+                  <span className="font-mono tabular-nums">02</span>
+                  <span className="h-[1px] w-8 bg-[#6251E8]" aria-hidden="true" />
+                  <span>Core Trade Pillars</span>
+                </div>
+                <h2 className="mt-4 font-display text-3xl font-bold leading-[1.1] tracking-[-0.03em] text-[#111318] sm:text-5xl">
                   End-to-End Execution{' '}
                   <span className="text-[#6251E8]">Across Four Pillars.</span>
                 </h2>
               </div>
 
-              <div className="lg:col-span-5">
-                <p className="text-sm leading-relaxed text-[#646873] sm:text-base">
+              <div className="flex flex-wrap items-end justify-between gap-4 lg:col-span-5 lg:justify-end">
+                <p className="max-w-md text-sm leading-relaxed text-[#646873] sm:text-base lg:text-right">
                   Every shipment is backed by factory vetting, pre-shipment quality control, and
                   PSW-compliant trade documentation.
                 </p>
                 <Link
                   to="/services"
-                  className="mt-5 inline-flex items-center gap-2 rounded-full bg-[#111318] px-6 py-3 text-sm font-semibold text-white whitespace-nowrap transition-colors hover:bg-[#6251E8]"
+                  className="inline-flex items-center gap-2 rounded-full bg-[#111318] px-6 py-3 text-sm font-semibold text-white whitespace-nowrap transition-colors hover:bg-[#6251E8]"
                 >
                   <span>View All Services</span>
+                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
                 </Link>
               </div>
             </div>
           </Reveal>
 
-          <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-            {TRADE_PILLARS.map((pillar, idx) => (
-              <Reveal key={pillar.title} delay={idx * 0.05}>
-                <article className="card-zoom group">
-                  <div className="relative aspect-[4/3] overflow-hidden rounded-2xl border border-[#E6E8EF] bg-white">
-                    <SafeImage src={pillar.img} alt={pillar.title} className="h-full w-full" />
+          {/* Asymmetric 2-Row Bento Grid */}
+          <div className="mt-12 grid gap-6 lg:grid-cols-12">
+            {/* Top 2 Large Featured Visual Panels */}
+            {TRADE_PILLARS.slice(0, 2).map((pillar, idx) => (
+              <Reveal key={pillar.title} delay={idx * 0.06} className="lg:col-span-6">
+                <article className="card-zoom group relative overflow-hidden rounded-3xl border border-[#E6E8EF] bg-[#0A0B10] shadow-md">
+                  <SafeImage
+                    src={pillar.img}
+                    alt={pillar.title}
+                    className="aspect-[16/10] w-full"
+                  />
+                  <div
+                    className="absolute inset-0 bg-gradient-to-t from-[#0A0B10]/95 via-[#0A0B10]/45 to-transparent"
+                    aria-hidden="true"
+                  />
+                  <div className="absolute inset-x-0 bottom-0 p-7 text-white sm:p-8">
+                    <div className="flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.16em] text-[#9D8FFF]">
+                      <span className="font-mono tabular-nums">{pillar.num}</span>
+                      <span className="h-[1px] w-6 bg-[#9D8FFF]/60" aria-hidden="true" />
+                      <span>{pillar.focusArea}</span>
+                    </div>
+                    <h3 className="mt-2 font-display text-2xl font-bold text-white sm:text-3xl">
+                      {pillar.title}
+                    </h3>
+                    <p className="mt-2 max-w-lg text-sm leading-relaxed text-white/80">
+                      {pillar.text}
+                    </p>
                   </div>
-                  <div className="mt-4 flex items-center gap-2.5 text-sm font-semibold text-[#111318]">
-                    <span className="font-mono text-xs tabular-nums text-[#646873]">
-                      {pillar.num}
-                    </span>
-                    <span className="h-[1px] w-6 bg-[#111318]/25" aria-hidden="true" />
-                    <span>{pillar.title}</span>
+                </article>
+              </Reveal>
+            ))}
+
+            {/* Bottom 2 Horizontal Architectural Split Cards */}
+            {TRADE_PILLARS.slice(2).map((pillar, idx) => (
+              <Reveal key={pillar.title} delay={(idx + 2) * 0.06} className="lg:col-span-6">
+                <article className="card-zoom grid h-full overflow-hidden rounded-3xl border border-[#E6E8EF] bg-white shadow-xs transition-shadow duration-200 hover:shadow-md sm:grid-cols-12">
+                  <div className="relative sm:col-span-5">
+                    <SafeImage
+                      src={pillar.img}
+                      alt={pillar.title}
+                      className="h-48 w-full sm:h-full"
+                    />
                   </div>
-                  <p className="mt-1.5 text-xs leading-relaxed text-[#646873]">{pillar.text}</p>
+                  <div className="flex flex-col justify-between p-6 sm:col-span-7 sm:p-7">
+                    <div>
+                      <div className="flex items-center gap-2.5 text-xs font-semibold uppercase tracking-[0.16em] text-[#6251E8]">
+                        <span className="font-mono tabular-nums">{pillar.num}</span>
+                        <span className="h-[1px] w-5 bg-[#6251E8]/50" aria-hidden="true" />
+                        <span>{pillar.focusArea}</span>
+                      </div>
+                      <h3 className="mt-3 font-display text-xl font-bold text-[#111318]">
+                        {pillar.title}
+                      </h3>
+                      <p className="mt-2 text-sm leading-relaxed text-[#646873]">{pillar.text}</p>
+                    </div>
+                    <Link
+                      to="/services"
+                      className="mt-5 inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-[#111318] transition-colors hover:text-[#6251E8]"
+                    >
+                      <span>Explore workflow</span>
+                      <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+                    </Link>
+                  </div>
                 </article>
               </Reveal>
             ))}
@@ -299,9 +405,9 @@ export function HomePage() {
         </div>
       </section>
 
-      {/* 4. CREDENTIALS MARQUEE STRIP */}
+      {/* CREDENTIALS MARQUEE RIBBON */}
       <section
-        className="mt-16 overflow-hidden border-y border-[#E6E8EF] bg-white py-4"
+        className="w-full overflow-hidden border-y border-[#E6E8EF] bg-white py-4 text-[#646873]"
         aria-label="Credentials"
       >
         <div className="marquee-track">
@@ -319,73 +425,165 @@ export function HomePage() {
         </div>
       </section>
 
-      {/* 5. PRODUCT PORTFOLIO — FOUR CORE TRADE CATEGORIES */}
-      <section className="mx-auto max-w-[1280px] px-4 py-20 sm:px-6 lg:px-8 lg:py-28">
-        <Reveal>
-          <div className="flex flex-wrap items-end justify-between gap-4">
-            <div>
-              <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#646873]">
-                Product Portfolio
-              </p>
-              <h2 className="mt-3 font-display text-3xl font-bold tracking-[-0.03em] text-[#111318] md:text-5xl">
-                Four Core <span className="text-[#6251E8]">Trade Categories.</span>
-              </h2>
+      {/* 4. PRODUCT PORTFOLIO — STAGGERED LIGHT GALLERY MOSAIC (FULL-BLEED SCALE) */}
+      <section className="relative flex min-h-[640px] w-full items-center bg-white py-20 lg:py-24">
+        <div
+          className="dot-matrix pointer-events-none absolute top-0 left-0 h-56 w-64 opacity-45"
+          aria-hidden="true"
+        />
+
+        <div className="relative mx-auto w-full max-w-[1280px] px-4 sm:px-6 lg:px-8">
+          <Reveal>
+            <div className="flex flex-wrap items-end justify-between gap-6">
+              <div>
+                <div className="flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.18em] text-[#6251E8]">
+                  <span className="font-mono tabular-nums">03</span>
+                  <span className="h-[1px] w-8 bg-[#6251E8]" aria-hidden="true" />
+                  <span>Product Portfolio</span>
+                </div>
+                <h2 className="mt-4 font-display text-3xl font-bold tracking-[-0.03em] text-[#111318] md:text-5xl">
+                  Four Core <span className="text-[#6251E8]">Trade Categories.</span>
+                </h2>
+              </div>
+
+              <Link
+                to="/products"
+                className="inline-flex items-center gap-2 rounded-full bg-[#111318] px-7 py-3.5 text-sm font-semibold text-white whitespace-nowrap transition-colors hover:bg-[#6251E8]"
+              >
+                <span>Browse Full Catalog</span>
+                <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              </Link>
             </div>
+          </Reveal>
 
-            <Link
-              to="/products"
-              className="inline-flex items-center gap-2 rounded-full bg-[#111318] px-6 py-3 text-sm font-semibold text-white whitespace-nowrap transition-colors hover:bg-[#6251E8]"
-            >
-              <span>Browse Full Catalog</span>
-              <ArrowRight className="h-4 w-4" aria-hidden="true" />
-            </Link>
-          </div>
-        </Reveal>
-
-        <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-          {HOME_CATEGORIES.map((cat, idx) => (
-            <Reveal key={cat.title} delay={idx * 0.05}>
-              <article className="card-zoom flex h-full flex-col overflow-hidden rounded-2xl border border-[#E6E8EF] bg-white transition-shadow duration-200 hover:shadow-lg">
-                <SafeImage src={cat.img} alt={cat.title} className="aspect-[4/3] w-full" />
-                <div className="flex flex-1 flex-col p-6">
-                  <p className="text-xs font-semibold uppercase tracking-wider text-[#6251E8]">
-                    {cat.corridor}
+          <div className="mt-12 grid items-stretch gap-6 lg:grid-cols-12">
+            {/* Lead Light Showcase Card */}
+            <Reveal className="lg:col-span-6">
+              <article className="card-zoom flex h-full flex-col overflow-hidden rounded-3xl border border-[#E6E8EF] bg-[#F5F6FA] transition-shadow duration-200 hover:shadow-md">
+                <div className="relative min-h-[260px] flex-1 overflow-hidden">
+                  <SafeImage
+                    src={leadCategory.img}
+                    alt={leadCategory.title}
+                    className="h-full w-full"
+                  />
+                </div>
+                <div className="border-t border-[#E6E8EF] bg-white p-7 sm:p-8">
+                  <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#6251E8]">
+                    {leadCategory.corridor}
                   </p>
-                  <h3 className="mt-2 font-display text-xl font-bold text-[#111318]">
-                    {cat.title}
+                  <h3 className="mt-2 font-display text-2xl font-bold text-[#111318] sm:text-3xl">
+                    {leadCategory.title}
                   </h3>
-                  <p className="mt-2 flex-1 text-sm leading-relaxed text-[#646873]">{cat.desc}</p>
+                  <p className="mt-2.5 max-w-md text-sm leading-relaxed text-[#646873]">
+                    {leadCategory.desc}
+                  </p>
                   <Link
-                    to={`/products?category=${encodeURIComponent(cat.category)}`}
-                    className="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-[#111318] transition-colors hover:text-[#6251E8]"
+                    to={`/products?category=${encodeURIComponent(leadCategory.category)}`}
+                    className="mt-6 inline-flex items-center gap-2 rounded-full bg-[#111318] px-6 py-2.5 text-xs font-semibold text-white transition-colors hover:bg-[#6251E8]"
                   >
                     <span>View products</span>
-                    <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                    <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
                   </Link>
                 </div>
               </article>
             </Reveal>
-          ))}
+
+            {/* Right Asymmetric Stack */}
+            <div className="grid gap-6 lg:col-span-6">
+              {/* Wide Horizontal Feature Card */}
+              <Reveal delay={0.05}>
+                <article className="card-zoom grid overflow-hidden rounded-3xl border border-[#E6E8EF] bg-[#F5F6FA] transition-shadow duration-200 hover:shadow-md sm:grid-cols-12">
+                  <div className="relative sm:col-span-5">
+                    <SafeImage
+                      src={wideCategory.img}
+                      alt={wideCategory.title}
+                      className="h-52 w-full sm:h-full"
+                    />
+                  </div>
+                  <div className="flex flex-col justify-between p-6 sm:col-span-7 sm:p-7">
+                    <div>
+                      <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#6251E8]">
+                        {wideCategory.corridor}
+                      </p>
+                      <h3 className="mt-2 font-display text-xl font-bold text-[#111318]">
+                        {wideCategory.title}
+                      </h3>
+                      <p className="mt-2 text-sm leading-relaxed text-[#646873]">
+                        {wideCategory.desc}
+                      </p>
+                    </div>
+                    <Link
+                      to={`/products?category=${encodeURIComponent(wideCategory.category)}`}
+                      className="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-[#111318] transition-colors hover:text-[#6251E8]"
+                    >
+                      <span>View products</span>
+                      <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                    </Link>
+                  </div>
+                </article>
+              </Reveal>
+
+              {/* Bottom 2-Column Split */}
+              <div className="grid gap-6 sm:grid-cols-2">
+                {secondaryCategories.map((cat, idx) => (
+                  <Reveal key={cat.title} delay={(idx + 2) * 0.05}>
+                    <article className="card-zoom flex h-full flex-col overflow-hidden rounded-3xl border border-[#E6E8EF] bg-white transition-shadow duration-200 hover:shadow-md">
+                      <SafeImage src={cat.img} alt={cat.title} className="aspect-[16/10] w-full" />
+                      <div className="flex flex-1 flex-col justify-between p-6">
+                        <div>
+                          <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#6251E8]">
+                            {cat.corridor}
+                          </p>
+                          <h3 className="mt-1.5 font-display text-lg font-bold text-[#111318]">
+                            {cat.title}
+                          </h3>
+                          <p className="mt-1.5 text-sm leading-relaxed text-[#646873]">
+                            {cat.desc}
+                          </p>
+                        </div>
+                        <Link
+                          to={`/products?category=${encodeURIComponent(cat.category)}`}
+                          className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-[#111318] transition-colors hover:text-[#6251E8]"
+                        >
+                          <span>View products</span>
+                          <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                        </Link>
+                      </div>
+                    </article>
+                  </Reveal>
+                ))}
+              </div>
+            </div>
+          </div>
         </div>
       </section>
 
-      {/* 6. GLOBAL REACH · DUAL-CORRIDOR SHOWCASE */}
-      <section className="mx-auto max-w-[1280px] px-4 sm:px-6 lg:px-8">
-        <div className="rounded-[32px] bg-[#0A0B10] px-6 py-16 text-white sm:px-12 lg:py-24">
+      {/* 5. GLOBAL REACH · DUAL-CORRIDOR SHOWCASE (LIGHT ARCHITECTURAL ATLAS, FULL-BLEED SCALE) */}
+      <section className="arch-grid relative flex min-h-[640px] w-full items-center border-t border-[#E6E8EF] bg-[#F5F6FA] py-20 text-[#111318] lg:py-24">
+        <div
+          className="pointer-events-none absolute top-0 left-1/2 h-[380px] w-[760px] -translate-x-1/2 opacity-50"
+          style={{
+            background:
+              'radial-gradient(ellipse at center top, rgba(98, 81, 232, 0.12), transparent 70%)',
+          }}
+          aria-hidden="true"
+        />
+
+        <div className="relative mx-auto w-full max-w-[1280px] px-4 sm:px-6 lg:px-8">
           <Reveal>
             <div className="grid items-end gap-8 lg:grid-cols-12">
               <div className="lg:col-span-7">
-                <p className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.18em] text-[#8B7DF8]">
+                <p className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.18em] text-[#6251E8]">
                   <Earth className="h-4 w-4" aria-hidden="true" />
                   <span>Global Reach · Dual-Corridor Advantage</span>
                 </p>
-                <h2 className="mt-3 font-display text-3xl font-bold leading-tight tracking-[-0.025em] text-white md:text-5xl">
+                <h2 className="mt-3 font-display text-3xl font-bold leading-tight tracking-[-0.025em] text-[#111318] md:text-5xl">
                   Connecting Pakistan’s manufacturing to global markets &amp; China’s industry to
                   Pakistan
                 </h2>
               </div>
               <div className="lg:col-span-5">
-                <p className="text-sm leading-relaxed text-white/70 md:text-base">
+                <p className="text-sm leading-relaxed text-[#646873] md:text-base">
                   From our Karachi headquarters, we coordinate container exports to global buyers
                   while managing verified factory procurement from China’s top manufacturing hubs.
                 </p>
@@ -394,28 +592,28 @@ export function HomePage() {
           </Reveal>
 
           <Reveal delay={0.08}>
-            <div className="relative mt-12 overflow-hidden rounded-2xl border border-white/12">
+            <div className="relative mt-12 overflow-hidden rounded-3xl border border-[#E6E8EF] bg-white shadow-sm">
               <SafeImage
                 src={SITE_IMAGES.corridor}
                 alt="Illuminated international deep-sea container port terminal at blue-hour dusk"
-                className="aspect-[16/8] min-h-[280px] w-full"
+                className="aspect-[16/7] min-h-[260px] w-full"
               />
               <div
-                className="absolute inset-0 bg-gradient-to-t from-[#0A0B10] via-[#0A0B10]/35 to-transparent"
+                className="absolute inset-0 bg-gradient-to-t from-[#0A0B10]/80 via-[#0A0B10]/20 to-transparent"
                 aria-hidden="true"
               />
-              <div className="absolute inset-x-6 bottom-6 flex flex-wrap items-center justify-between gap-4 sm:inset-x-10 sm:bottom-8">
+              <div className="absolute inset-x-4 bottom-4 flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-white/25 bg-white/95 px-6 py-4 text-[#111318] shadow-lg backdrop-blur-md sm:inset-x-6 sm:bottom-6">
                 <div>
-                  <p className="font-display text-xl font-bold text-white sm:text-2xl">
+                  <p className="font-display text-lg font-bold text-[#111318] sm:text-xl">
                     Karachi ↔ Global Ports &amp; Chinese Hubs
                   </p>
-                  <p className="mt-1 text-sm text-white/80">
+                  <p className="mt-0.5 text-xs text-[#646873] sm:text-sm">
                     Single-point accountability from factory inspection to port clearance
                   </p>
                 </div>
                 <Link
                   to="/suppliers"
-                  className="inline-flex items-center gap-2 rounded-full bg-white px-6 py-3 text-sm font-semibold text-[#0A0B10] whitespace-nowrap transition-colors hover:bg-[#8B7DF8] hover:text-white"
+                  className="inline-flex items-center gap-2 rounded-full bg-[#111318] px-6 py-3 text-xs font-semibold text-white whitespace-nowrap transition-colors hover:bg-[#6251E8] sm:text-sm"
                 >
                   <span>Explore Supplier Network</span>
                   <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -427,38 +625,49 @@ export function HomePage() {
           <div className="mt-8 grid gap-6 lg:grid-cols-2">
             {[SUPPLIER_NETWORKS.pakistan, SUPPLIER_NETWORKS.china].map((region, idx) => (
               <Reveal key={region.title} delay={idx * 0.08}>
-                <div className="flex h-full flex-col rounded-2xl border border-white/10 bg-white/[0.04] p-7 sm:p-8">
-                  <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#8B7DF8]">
-                    {region.badge}
-                  </p>
-                  <h3 className="mt-2 font-display text-2xl font-bold text-white">
-                    {region.title}
-                  </h3>
-                  <p className="mt-2.5 text-sm leading-relaxed text-white/70">{region.text}</p>
+                <div className="card-zoom grid h-full overflow-hidden rounded-3xl border border-[#E6E8EF] bg-white shadow-xs sm:grid-cols-12">
+                  <div className="relative sm:col-span-4">
+                    <SafeImage
+                      src={region.img}
+                      alt={region.title}
+                      className="h-48 w-full sm:h-full"
+                    />
+                  </div>
+                  <div className="flex flex-col justify-between p-6 sm:col-span-8 sm:p-7">
+                    <div>
+                      <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#6251E8]">
+                        {region.badge}
+                      </p>
+                      <h3 className="mt-2 font-display text-2xl font-bold text-[#111318]">
+                        {region.title}
+                      </h3>
+                      <p className="mt-2 text-sm leading-relaxed text-[#646873]">{region.text}</p>
 
-                  <ul className="mt-6 space-y-3 border-t border-white/10 pt-5 text-sm text-white/85">
-                    {region.points.map((point) => (
-                      <li key={point} className="flex items-start gap-2.5">
-                        <CheckCircle2
-                          className="mt-0.5 h-4 w-4 shrink-0 text-[#8B7DF8]"
-                          aria-hidden="true"
-                        />
-                        <span>{point}</span>
-                      </li>
-                    ))}
-                  </ul>
+                      <ul className="mt-5 space-y-2.5 border-t border-[#E6E8EF] pt-4 text-sm text-[#111318]">
+                        {region.points.map((point) => (
+                          <li key={point} className="flex items-start gap-2.5">
+                            <CheckCircle2
+                              className="mt-0.5 h-4 w-4 shrink-0 text-[#6251E8]"
+                              aria-hidden="true"
+                            />
+                            <span>{point}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
 
-                  <div className="mt-6 flex flex-wrap items-center gap-2 pt-2 text-xs font-semibold uppercase tracking-[0.14em] text-white/80">
-                    {region.cities.map((city, cIdx) => (
-                      <span key={city} className="inline-flex items-center gap-2">
-                        {cIdx > 0 && (
-                          <span aria-hidden="true" className="text-[#8B7DF8]">
-                            ·
-                          </span>
-                        )}
-                        <span>{city}</span>
-                      </span>
-                    ))}
+                    <div className="mt-5 flex flex-wrap items-center gap-2 border-t border-[#E6E8EF] pt-4 text-xs font-semibold uppercase tracking-[0.14em] text-[#646873]">
+                      {region.cities.map((city, cIdx) => (
+                        <span key={city} className="inline-flex items-center gap-2">
+                          {cIdx > 0 && (
+                            <span aria-hidden="true" className="text-[#6251E8]">
+                              ·
+                            </span>
+                          )}
+                          <span>{city}</span>
+                        </span>
+                      ))}
+                    </div>
                   </div>
                 </div>
               </Reveal>
@@ -467,35 +676,57 @@ export function HomePage() {
         </div>
       </section>
 
-      {/* 7. COMPLIANCE & QUALITY */}
+      {/* 6. COMPLIANCE & QUALITY + PK ↔ CN LIGHT METRICS */}
       <ComplianceSection />
 
-      {/* 8. QUICK TRADE QUOTE */}
+      {/* 7. QUICK TRADE QUOTE */}
       <QuickQuoteSection />
 
-      {/* 9. FINAL CTA */}
-      <section className="mx-auto max-w-[1280px] px-4 py-20 sm:px-6 lg:px-8">
-        <Reveal>
-          <div className="rounded-[32px] border border-[#E6E8EF] bg-white px-6 py-16 text-center sm:px-12 lg:py-20">
-            <h2 className="mx-auto max-w-3xl font-display text-3xl font-bold tracking-[-0.03em] text-[#111318] md:text-5xl">
-              Have a sourcing inquiry or{' '}
-              <span className="text-[#6251E8]">export requirement?</span>
-            </h2>
-            <p className="mx-auto mt-4 max-w-xl text-base leading-relaxed text-[#646873]">
-              Share your product specifications, target volume, or machinery requirements and
-              receive a prompt quotation from our Karachi trade desk.
-            </p>
-            <div className="mt-8">
-              <Link
-                to="/contact"
-                className="inline-flex items-center gap-2 rounded-full bg-[#111318] px-8 py-4 text-sm font-semibold text-white whitespace-nowrap transition-colors hover:bg-[#6251E8]"
-              >
-                <span>Contact Our Trade Desk</span>
-                <ArrowRight className="h-4 w-4" aria-hidden="true" />
-              </Link>
+      {/* 8. FINAL CTA — FULL-BLEED ATMOSPHERIC TRADE BAND */}
+      <section
+        className="relative flex min-h-[460px] w-full items-center overflow-hidden py-20 text-white lg:py-24"
+        style={{
+          background: 'linear-gradient(135deg, #0A0B10 0%, #17143A 55%, #3B2FA3 100%)',
+        }}
+      >
+        <div className="arch-grid-dark pointer-events-none absolute inset-0 opacity-65" aria-hidden="true" />
+        <div className="pointer-events-none absolute inset-0 opacity-15 mix-blend-luminosity">
+          <img
+            src={SITE_IMAGES.corridor}
+            alt=""
+            aria-hidden="true"
+            className="h-full w-full object-cover object-center"
+          />
+        </div>
+
+        <div className="relative mx-auto w-full max-w-[1280px] px-4 sm:px-6 lg:px-8">
+          <Reveal>
+            <div className="grid items-center gap-8 lg:grid-cols-12">
+              <div className="lg:col-span-8">
+                <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#9D8FFF]">
+                  Karachi Trade Desk · FBR &amp; PSW Registered
+                </p>
+                <h2 className="mt-3 font-display text-3xl font-bold tracking-[-0.03em] text-white md:text-5xl">
+                  Have a sourcing inquiry or{' '}
+                  <span className="text-[#9D8FFF]">export requirement?</span>
+                </h2>
+                <p className="mt-4 max-w-2xl text-base leading-relaxed text-white/80">
+                  Share your product specifications, target volume, or machinery requirements and
+                  receive a prompt quotation from our Karachi trade desk.
+                </p>
+              </div>
+              <div className="flex flex-wrap items-center gap-4 lg:col-span-4 lg:justify-end">
+                <Link
+                  to="/contact"
+                  className="inline-flex items-center gap-2 rounded-full bg-white px-8 py-4 text-sm font-semibold text-[#111318] whitespace-nowrap shadow-lg transition-transform duration-150 hover:-translate-y-0.5 hover:bg-[#9D8FFF] hover:text-white"
+                >
+                  <span>Contact Our Trade Desk</span>
+                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                </Link>
+              </div>
             </div>
-          </div>
-        </Reveal>
+          </Reveal>
+        </div>
       </section>
     </>
   );

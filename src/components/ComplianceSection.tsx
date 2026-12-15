@@ -12,77 +12,86 @@ const ICON_MAP = {
 export function ComplianceSection() {
   return (
     <section
-      className="bg-white py-20 text-[#111318] lg:py-28"
+      className="relative flex min-h-[640px] w-full items-center border-t border-[#E6E8EF] bg-white py-20 text-[#111318] lg:py-24"
       aria-labelledby="trust-heading"
     >
-      <div className="mx-auto max-w-[1280px] px-4 sm:px-6 lg:px-8">
-        <Reveal>
-          <div className="grid items-end gap-6 lg:grid-cols-12">
-            <div className="lg:col-span-7">
-              <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#646873]">
-                Verified Compliance
-              </p>
-              <h2
-                id="trust-heading"
-                className="mt-3 font-display text-3xl font-bold tracking-[-0.025em] text-[#111318] md:text-5xl"
-              >
-                Regulatory Compliance &amp;{' '}
-                <span className="text-[#6251E8]">Quality Assurance.</span>
-              </h2>
-            </div>
-            <div className="lg:col-span-5">
-              <p className="text-base leading-relaxed text-[#646873]">
-                Every order is documented, inspected and cleared the way customs, banks and buyers
-                expect.
-              </p>
-            </div>
-          </div>
-        </Reveal>
+      <div
+        className="dot-matrix pointer-events-none absolute top-0 right-0 h-56 w-72 opacity-55"
+        aria-hidden="true"
+      />
 
-        <div className="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-          {COMPLIANCE_ITEMS.map((item, idx) => {
-            const Icon = ICON_MAP[item.icon];
-            const num = String(idx + 1).padStart(2, '0');
-            return (
-              <Reveal key={item.title} delay={idx * 0.05}>
-                <div className="flex h-full flex-col justify-between rounded-2xl border border-[#E6E8EF] bg-[#F5F6FA] p-7 transition-shadow duration-200 hover:shadow-md">
-                  <div>
-                    <div className="flex items-center justify-between">
-                      <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-white text-[#6251E8] shadow-xs">
-                        <Icon className="h-5 w-5" aria-hidden="true" />
-                      </span>
-                      <span className="font-mono text-xs font-medium tabular-nums text-[#646873]">
-                        {num}
-                      </span>
-                    </div>
-                    <h3 className="mt-6 font-display text-xl font-bold leading-snug text-[#111318]">
-                      {item.title}
-                    </h3>
-                    <p className="mt-2.5 text-sm leading-relaxed text-[#646873]">{item.text}</p>
-                  </div>
+      <div className="relative mx-auto w-full max-w-[1280px] px-4 sm:px-6 lg:px-8">
+        <div className="grid items-start gap-12 lg:grid-cols-12">
+          {/* Left Architectural Heading + Light PK ↔ CN Metrics Grid */}
+          <Reveal className="lg:col-span-5">
+            <div className="flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.18em] text-[#6251E8]">
+              <span className="font-mono tabular-nums">04</span>
+              <span className="h-[1px] w-8 bg-[#6251E8]" aria-hidden="true" />
+              <span>Verified Compliance</span>
+            </div>
+
+            <h2
+              id="trust-heading"
+              className="mt-4 font-display text-3xl font-bold leading-[1.1] tracking-[-0.025em] text-[#111318] md:text-5xl"
+            >
+              Regulatory Compliance &amp;{' '}
+              <span className="text-[#6251E8]">Quality Assurance.</span>
+            </h2>
+
+            <p className="mt-4 text-base leading-relaxed text-[#646873]">
+              Every order is documented, inspected and cleared the way customs, banks and buyers
+              expect.
+            </p>
+
+            {/* Light 2x2 Architectural Metrics Panel */}
+            <dl className="mt-9 grid grid-cols-2 overflow-hidden rounded-3xl border border-[#E6E8EF] bg-[#F5F4FE]">
+              {KEY_METRICS.map((metric, idx) => (
+                <div
+                  key={metric.label}
+                  className={`p-6 ${idx < 2 ? 'border-b border-[#E6E8EF]' : ''} ${
+                    idx % 2 === 0 ? 'border-r border-[#E6E8EF]' : ''
+                  }`}
+                >
+                  <dd className="font-display text-xl font-bold tabular-nums text-[#111318] sm:text-2xl">
+                    {metric.value}
+                  </dd>
+                  <dt className="mt-1.5 text-[11px] font-semibold uppercase tracking-[0.14em] text-[#6251E8]">
+                    {metric.label}
+                  </dt>
                 </div>
-              </Reveal>
-            );
-          })}
-        </div>
+              ))}
+            </dl>
+          </Reveal>
 
-        <Reveal delay={0.1}>
-          <dl className="mt-12 grid overflow-hidden rounded-2xl bg-[#0A0B10] text-white sm:grid-cols-2 lg:grid-cols-4">
-            {KEY_METRICS.map((metric) => (
-              <div
-                key={metric.label}
-                className="border-b border-white/10 px-6 py-7 text-center last:border-b-0 sm:border-r sm:even:border-r-0 lg:border-b-0 lg:even:border-r lg:last:border-r-0"
-              >
-                <dd className="font-display text-2xl font-bold tabular-nums text-white md:text-3xl">
-                  {metric.value}
-                </dd>
-                <dt className="mt-2 text-xs font-semibold uppercase tracking-[0.14em] text-[#8B7DF8]">
-                  {metric.label}
-                </dt>
-              </div>
-            ))}
-          </dl>
-        </Reveal>
+          {/* Right 2x2 Structured Compliance Dossier */}
+          <div className="grid gap-6 sm:grid-cols-2 lg:col-span-7">
+            {COMPLIANCE_ITEMS.map((item, idx) => {
+              const Icon = ICON_MAP[item.icon];
+              const num = String(idx + 1).padStart(2, '0');
+              return (
+                <Reveal key={item.title} delay={idx * 0.05}>
+                  <article className="relative flex h-full flex-col justify-between overflow-hidden rounded-3xl border border-[#E6E8EF] bg-[#F7F8FC] p-7 transition-shadow duration-200 hover:bg-white hover:shadow-md">
+                    <div>
+                      <div className="flex items-center justify-between border-b border-[#E6E8EF] pb-5">
+                        <span className="inline-flex h-11 w-11 items-center justify-center rounded-2xl border border-[#E6E8EF] bg-white text-[#6251E8]">
+                          <Icon className="h-5 w-5" aria-hidden="true" />
+                        </span>
+                        <span className="font-mono text-xs font-semibold tabular-nums text-[#646873]">
+                          {num}
+                        </span>
+                      </div>
+
+                      <h3 className="mt-6 font-display text-xl font-bold leading-snug text-[#111318]">
+                        {item.title}
+                      </h3>
+                      <p className="mt-2.5 text-sm leading-relaxed text-[#646873]">{item.text}</p>
+                    </div>
+                  </article>
+                </Reveal>
+              );
+            })}
+          </div>
+        </div>
       </div>
     </section>
   );

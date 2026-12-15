@@ -39,10 +39,24 @@
   transform: scale(1.045);
 }
 
-/* Subtle architectural dot grid matching template */
+/* Subtle architectural dot & hairline grid textures */
 .dot-matrix {
-  background-image: radial-gradient(#D9DCE6 1.5px, transparent 1.5px);
+  background-image: radial-gradient(#D5D8E4 1.5px, transparent 1.5px);
   background-size: 16px 16px;
+}
+
+.arch-grid {
+  background-image:
+    linear-gradient(to right, rgba(17, 19, 24, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(17, 19, 24, 0.04) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+.arch-grid-dark {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+  background-size: 48px 48px;
 }
 
 @keyframes marquee-scroll {
