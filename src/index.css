@@ -1,24 +1,24 @@
 @import "tailwindcss";
 
 @theme {
-  --font-display: "Bricolage Grotesque", ui-sans-serif, system-ui, sans-serif;
-  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "DM Sans", ui-sans-serif, system-ui, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
 
-  --color-obsidian: #0A0B0D;
-  --color-carbon: #121418;
-  --color-slatecard: #191C22;
-  --color-porcelain: #F7F7F8;
-  --color-silver: #9CA3AF;
-  --color-crimson: #E5383B;
-  --color-crimson-hover: #C8282B;
+  --color-obsidian: #0A0B10;
+  --color-ink: #111318;
+  --color-muted: #646873;
+  --color-mist: #F5F6FA;
+  --color-hairline: #E6E8EF;
+  --color-indigo-accent: #6251E8;
+  --color-indigo-soft: #8B7DF8;
 }
 
 @layer base {
   html {
     font-family: var(--font-sans);
-    color: var(--color-porcelain);
-    background-color: var(--color-obsidian);
+    color: var(--color-ink);
+    background-color: #FFFFFF;
     scroll-behavior: smooth;
   }
 
@@ -33,10 +33,16 @@
 }
 
 .card-zoom img {
-  transition: transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+  transition: transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
 }
 .card-zoom:hover img {
-  transform: scale(1.05);
+  transform: scale(1.045);
+}
+
+/* Subtle architectural dot grid matching template */
+.dot-matrix {
+  background-image: radial-gradient(#D9DCE6 1.5px, transparent 1.5px);
+  background-size: 16px 16px;
 }
 
 @keyframes marquee-scroll {
@@ -51,34 +57,18 @@
 .marquee-track {
   display: flex;
   width: max-content;
-  animation: marquee-scroll 34s linear infinite;
+  animation: marquee-scroll 36s linear infinite;
 }
 
 .marquee-track:hover {
   animation-play-state: paused;
 }
 
-@keyframes shimmer {
-  0% {
-    background-position: -200% 0;
-  }
-  100% {
-    background-position: 200% 0;
-  }
-}
-
-.shimmer {
-  background: linear-gradient(90deg, #191C22 25%, #232730 50%, #191C22 75%);
-  background-size: 200% 100%;
-  animation: shimmer 1.6s infinite;
-}
-
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
   }
-  .marquee-track,
-  .shimmer {
+  .marquee-track {
     animation: none;
   }
   .card-zoom img {

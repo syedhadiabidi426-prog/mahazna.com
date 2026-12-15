@@ -22,22 +22,22 @@ export function AboutPage() {
       />
 
       {/* Company Overview */}
-      <section className="mx-auto max-w-[1320px] px-4 py-20 sm:px-6 lg:px-8 lg:py-24">
+      <section className="mx-auto max-w-[1280px] px-4 py-16 sm:px-6 lg:px-8 lg:py-24">
         <div className="grid items-center gap-12 lg:grid-cols-12">
           <Reveal className="space-y-5 lg:col-span-6">
-            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#E5383B]">
+            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#6251E8]">
               Company Overview
             </p>
-            <h2 className="font-display text-3xl font-bold tracking-tight text-white md:text-5xl">
+            <h2 className="font-display text-3xl font-bold tracking-[-0.025em] text-[#111318] md:text-5xl">
               Dual-corridor trade expertise headquartered in Karachi
             </h2>
-            <p className="text-base leading-relaxed text-[#9CA3AF] sm:text-lg">
+            <p className="text-base leading-relaxed text-[#646873] sm:text-lg">
               Mahazna International is a dynamic import, export, and general trading enterprise
               headquartered in Karachi, Pakistan. Built on a foundation of integrity, market
               expertise, and multi-generational commitment, we serve B2B buyers, wholesalers, and
               industrial clients across the globe.
             </p>
-            <p className="text-base leading-relaxed text-[#9CA3AF] sm:text-lg">
+            <p className="text-base leading-relaxed text-[#646873] sm:text-lg">
               Our dual-corridor model gives our clients a distinct advantage: we export high-demand
               Pakistani products—including textiles, eco-friendly non-woven bags, and essential
               commodities—to international markets, while maintaining a strong procurement network
@@ -50,31 +50,31 @@ export function AboutPage() {
               src={SITE_IMAGES.about}
               alt="Pakistani textile rolls and export fabrics"
               label="Textile Manufacturing"
-              className="aspect-[3/4] rounded-2xl border border-white/10"
+              className="aspect-[3/4] rounded-2xl border border-[#E6E8EF]"
             />
             <SafeImage
               src={SITE_IMAGES.corridor}
               alt="International container port shipping operations"
               label="Global Maritime Logistics"
-              className="mt-10 aspect-[3/4] rounded-2xl border border-white/10"
+              className="mt-10 aspect-[3/4] rounded-2xl border border-[#E6E8EF]"
             />
           </Reveal>
         </div>
       </section>
 
       {/* Mission & Vision */}
-      <section className="border-y border-white/10 bg-[#121418] py-20 lg:py-24">
-        <div className="mx-auto max-w-[1320px] px-4 sm:px-6 lg:px-8">
+      <section className="bg-[#F5F6FA] py-20 lg:py-24">
+        <div className="mx-auto max-w-[1280px] px-4 sm:px-6 lg:px-8">
           <Reveal>
-            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#E5383B]">
+            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#6251E8]">
               Strategic Foundation
             </p>
-            <h2 className="mt-3 font-display text-3xl font-bold tracking-tight text-white md:text-5xl">
+            <h2 className="mt-3 font-display text-3xl font-bold tracking-[-0.025em] text-[#111318] md:text-5xl">
               Mission &amp; Vision
             </h2>
           </Reveal>
 
-          <div className="mt-12 grid gap-6 md:grid-cols-2">
+          <div className="mt-10 grid gap-6 md:grid-cols-2">
             {[
               {
                 title: 'Our Mission',
@@ -90,14 +90,14 @@ export function AboutPage() {
               const Icon = item.icon;
               return (
                 <Reveal key={item.title} delay={idx * 0.08}>
-                  <div className="flex h-full flex-col rounded-2xl border border-white/10 bg-[#191C22] p-8">
-                    <span className="inline-flex h-12 w-12 items-center justify-center rounded-xl bg-[#0A0B0D] text-[#E5383B]">
+                  <div className="flex h-full flex-col rounded-2xl border border-[#E6E8EF] bg-white p-8">
+                    <span className="inline-flex h-12 w-12 items-center justify-center rounded-xl bg-[#F5F6FA] text-[#6251E8]">
                       <Icon className="h-6 w-6" aria-hidden="true" />
                     </span>
-                    <h3 className="mt-6 font-display text-2xl font-bold text-white">
+                    <h3 className="mt-6 font-display text-2xl font-bold text-[#111318]">
                       {item.title}
                     </h3>
-                    <p className="mt-3 text-base leading-relaxed text-[#9CA3AF]">{item.text}</p>
+                    <p className="mt-3 text-base leading-relaxed text-[#646873]">{item.text}</p>
                   </div>
                 </Reveal>
               );
@@ -107,29 +107,29 @@ export function AboutPage() {
       </section>
 
       {/* Why Choose Us */}
-      <section className="mx-auto max-w-[1320px] px-4 py-20 sm:px-6 lg:px-8 lg:py-24">
+      <section className="mx-auto max-w-[1280px] px-4 py-20 sm:px-6 lg:px-8 lg:py-24">
         <Reveal>
-          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#E5383B]">
+          <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#6251E8]">
             Our Advantage
           </p>
-          <h2 className="mt-3 font-display text-3xl font-bold tracking-tight text-white md:text-5xl">
+          <h2 className="mt-3 font-display text-3xl font-bold tracking-[-0.025em] text-[#111318] md:text-5xl">
             Why Choose Us
           </h2>
         </Reveal>
 
-        <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
           {WHY_CHOOSE_US.map((item, idx) => {
             const Icon = ADVANTAGE_ICONS[item.icon];
             return (
               <Reveal key={item.title} delay={idx * 0.06}>
-                <div className="flex h-full flex-col rounded-2xl border border-white/10 bg-[#121418] p-7">
-                  <span className="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-[#191C22] text-[#E5383B]">
+                <div className="flex h-full flex-col rounded-2xl border border-[#E6E8EF] bg-[#F5F6FA] p-7">
+                  <span className="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-white text-[#6251E8] shadow-xs">
                     <Icon className="h-5 w-5" aria-hidden="true" />
                   </span>
-                  <h3 className="mt-6 font-display text-xl font-bold text-white">
+                  <h3 className="mt-6 font-display text-xl font-bold text-[#111318]">
                     {item.title}
                   </h3>
-                  <p className="mt-2.5 text-sm leading-relaxed text-[#9CA3AF]">{item.text}</p>
+                  <p className="mt-2.5 text-sm leading-relaxed text-[#646873]">{item.text}</p>
                 </div>
               </Reveal>
             );

@@ -14,7 +14,7 @@ import { Reveal } from '../components/Reveal';
 import { COMPANY, INQUIRY_TYPES } from '../data/mahaznaData';
 
 const INPUT_CLASS =
-  'mt-2 w-full rounded-xl border border-white/15 bg-[#0A0B0D] px-4 py-3 text-sm text-white placeholder:text-[#6B7280] transition-colors focus:border-[#E5383B] focus:outline-none';
+  'mt-2 w-full rounded-xl border border-[#E6E8EF] bg-[#F5F6FA] px-4 py-3 text-sm text-[#111318] placeholder:text-[#646873] transition-colors focus:border-[#6251E8] focus:bg-white focus:outline-none';
 
 function TradeInquiryForm() {
   const [searchParams] = useSearchParams();
@@ -68,18 +68,16 @@ function TradeInquiryForm() {
     <form
       key={productParam + (typeParam ?? '')}
       onSubmit={handleSubmit}
-      className="rounded-3xl border border-white/10 bg-[#121418] p-7 sm:p-10"
+      className="rounded-3xl border border-[#E6E8EF] bg-white p-7 shadow-xs sm:p-10"
     >
-      <h2 className="font-display text-2xl font-bold text-white sm:text-3xl">
-        Send a Trade Inquiry
-      </h2>
-      <p className="mt-1.5 text-sm text-[#9CA3AF]">
-        Fields marked with <span className="font-semibold text-[#E5383B]">*</span> are required.
+      <h2 className="font-display text-2xl font-bold text-[#111318]">Send a Trade Inquiry</h2>
+      <p className="mt-1.5 text-sm text-[#646873]">
+        Fields marked with <span className="font-semibold text-[#6251E8]">*</span> are required.
       </p>
 
       <div className="mt-7 grid gap-5 sm:grid-cols-2">
-        <label className="text-sm font-semibold text-white">
-          Full Name <span className="text-[#E5383B]">*</span>
+        <label className="text-sm font-semibold text-[#111318]">
+          Full Name <span className="text-[#6251E8]">*</span>
           <input
             name="name"
             required
@@ -89,7 +87,7 @@ function TradeInquiryForm() {
           />
         </label>
 
-        <label className="text-sm font-semibold text-white">
+        <label className="text-sm font-semibold text-[#111318]">
           Company Name
           <input
             name="company"
@@ -99,8 +97,8 @@ function TradeInquiryForm() {
           />
         </label>
 
-        <label className="text-sm font-semibold text-white">
-          Email Address <span className="text-[#E5383B]">*</span>
+        <label className="text-sm font-semibold text-[#111318]">
+          Email Address <span className="text-[#6251E8]">*</span>
           <input
             name="email"
             type="email"
@@ -111,8 +109,8 @@ function TradeInquiryForm() {
           />
         </label>
 
-        <label className="text-sm font-semibold text-white">
-          Phone / WhatsApp Number <span className="text-[#E5383B]">*</span>
+        <label className="text-sm font-semibold text-[#111318]">
+          Phone / WhatsApp Number <span className="text-[#6251E8]">*</span>
           <input
             name="phone"
             type="tel"
@@ -124,7 +122,7 @@ function TradeInquiryForm() {
         </label>
       </div>
 
-      <label className="mt-5 block text-sm font-semibold text-white">
+      <label className="mt-5 block text-sm font-semibold text-[#111318]">
         Inquiry Type
         <select name="type" defaultValue={defaultType} className={INPUT_CLASS}>
           {INQUIRY_TYPES.map((type) => (
@@ -135,8 +133,8 @@ function TradeInquiryForm() {
         </select>
       </label>
 
-      <label className="mt-5 block text-sm font-semibold text-white">
-        Product / Service Details <span className="text-[#E5383B]">*</span>
+      <label className="mt-5 block text-sm font-semibold text-[#111318]">
+        Product / Service Details <span className="text-[#6251E8]">*</span>
         <textarea
           name="details"
           rows={5}
@@ -150,7 +148,7 @@ function TradeInquiryForm() {
       <div className="mt-7 flex flex-wrap gap-3">
         <button
           type="submit"
-          className="inline-flex items-center gap-2 rounded-full bg-[#E5383B] px-7 py-3.5 text-sm font-semibold text-white whitespace-nowrap transition-colors hover:bg-[#C8282B]"
+          className="inline-flex items-center gap-2 rounded-full bg-[#111318] px-7 py-3.5 text-sm font-semibold text-white whitespace-nowrap transition-colors hover:bg-[#6251E8]"
         >
           <Send className="h-4 w-4" aria-hidden="true" />
           <span>Send Inquiry</span>
@@ -159,9 +157,9 @@ function TradeInquiryForm() {
         <button
           type="button"
           onClick={handleWhatsApp}
-          className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-transparent px-6 py-3.5 text-sm font-semibold text-white whitespace-nowrap transition-colors hover:bg-white hover:text-[#0A0B0D]"
+          className="inline-flex items-center gap-2 rounded-full border border-[#E6E8EF] bg-white px-6 py-3.5 text-sm font-semibold text-[#111318] whitespace-nowrap transition-colors hover:border-[#111318]"
         >
-          <MessageCircle className="h-4 w-4" aria-hidden="true" />
+          <MessageCircle className="h-4 w-4 text-[#6251E8]" aria-hidden="true" />
           <span>Send via WhatsApp</span>
         </button>
       </div>
@@ -169,9 +167,9 @@ function TradeInquiryForm() {
       {submitted && (
         <p
           role="status"
-          className="mt-5 flex items-start gap-2.5 rounded-xl border border-white/15 bg-[#0A0B0D] p-4 text-sm text-white"
+          className="mt-5 flex items-start gap-2.5 rounded-xl border border-[#E6E8EF] bg-[#F5F6FA] p-4 text-sm text-[#111318]"
         >
-          <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#E5383B]" aria-hidden="true" />
+          <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#6251E8]" aria-hidden="true" />
           <span>
             Your email client has been opened with your inquiry details. You can also use “Send via
             WhatsApp” for an immediate reply.
@@ -195,26 +193,26 @@ export function ContactPage() {
         text="Have a sourcing inquiry, export requirement, or machinery import request? Reach out to our team for a prompt quotation."
       />
 
-      <section className="mx-auto max-w-[1320px] px-4 py-16 sm:px-6 lg:px-8 lg:py-20">
+      <section className="mx-auto max-w-[1280px] px-4 py-14 sm:px-6 lg:px-8 lg:py-20">
         <div className="grid gap-10 lg:grid-cols-12">
           <Reveal className="lg:col-span-7">
             <TradeInquiryForm />
           </Reveal>
 
           <Reveal delay={0.08} className="space-y-6 lg:col-span-5">
-            <div className="rounded-3xl border border-white/10 bg-[#121418] p-8">
-              <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#E5383B]">
+            <div className="rounded-3xl border border-[#E6E8EF] bg-[#F5F6FA] p-8">
+              <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#6251E8]">
                 Office &amp; Contact Information
               </p>
-              <h2 className="mt-2 font-display text-2xl font-bold text-white sm:text-3xl">
+              <h2 className="mt-2 font-display text-2xl font-bold text-[#111318]">
                 Karachi Head Office
               </h2>
 
-              <ul className="mt-6 space-y-5 text-sm text-[#9CA3AF] sm:text-base">
+              <ul className="mt-6 space-y-5 text-sm text-[#646873] sm:text-base">
                 <li className="flex gap-3.5">
-                  <MapPin className="mt-1 h-5 w-5 shrink-0 text-[#E5383B]" aria-hidden="true" />
+                  <MapPin className="mt-1 h-5 w-5 shrink-0 text-[#6251E8]" aria-hidden="true" />
                   <div>
-                    <p className="text-xs font-semibold uppercase tracking-wider text-white">
+                    <p className="text-xs font-semibold uppercase tracking-wider text-[#111318]">
                       Head Office
                     </p>
                     <p className="mt-0.5">{COMPANY.address}</p>
@@ -222,14 +220,14 @@ export function ContactPage() {
                 </li>
 
                 <li className="flex gap-3.5">
-                  <Mail className="mt-1 h-5 w-5 shrink-0 text-[#E5383B]" aria-hidden="true" />
+                  <Mail className="mt-1 h-5 w-5 shrink-0 text-[#6251E8]" aria-hidden="true" />
                   <div>
-                    <p className="text-xs font-semibold uppercase tracking-wider text-white">
+                    <p className="text-xs font-semibold uppercase tracking-wider text-[#111318]">
                       Email
                     </p>
                     <a
                       href={`mailto:${COMPANY.email}`}
-                      className="mt-0.5 block font-medium text-white underline decoration-[#E5383B]/60 underline-offset-4 hover:text-[#E5383B]"
+                      className="mt-0.5 block font-medium text-[#111318] underline decoration-[#6251E8]/50 underline-offset-4 hover:text-[#6251E8]"
                     >
                       {COMPANY.email}
                     </a>
@@ -237,14 +235,14 @@ export function ContactPage() {
                 </li>
 
                 <li className="flex gap-3.5">
-                  <Phone className="mt-1 h-5 w-5 shrink-0 text-[#E5383B]" aria-hidden="true" />
+                  <Phone className="mt-1 h-5 w-5 shrink-0 text-[#6251E8]" aria-hidden="true" />
                   <div>
-                    <p className="text-xs font-semibold uppercase tracking-wider text-white">
+                    <p className="text-xs font-semibold uppercase tracking-wider text-[#111318]">
                       Phone / WhatsApp
                     </p>
                     <a
                       href={`tel:${COMPANY.phone}`}
-                      className="mt-0.5 block font-medium tabular-nums text-white hover:text-[#E5383B]"
+                      className="mt-0.5 block font-medium tabular-nums text-[#111318] hover:text-[#6251E8]"
                     >
                       {COMPANY.phone}
                     </a>
@@ -252,9 +250,9 @@ export function ContactPage() {
                 </li>
 
                 <li className="flex gap-3.5">
-                  <Clock className="mt-1 h-5 w-5 shrink-0 text-[#E5383B]" aria-hidden="true" />
+                  <Clock className="mt-1 h-5 w-5 shrink-0 text-[#6251E8]" aria-hidden="true" />
                   <div>
-                    <p className="text-xs font-semibold uppercase tracking-wider text-white">
+                    <p className="text-xs font-semibold uppercase tracking-wider text-[#111318]">
                       Business Hours
                     </p>
                     <p className="mt-0.5">{COMPANY.hours}</p>
@@ -266,14 +264,14 @@ export function ContactPage() {
                 href={whatsappUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="mt-7 flex w-full items-center justify-center gap-2 rounded-full bg-white px-6 py-3.5 text-sm font-semibold text-[#0A0B0D] transition-colors hover:bg-[#E5383B] hover:text-white"
+                className="mt-7 flex w-full items-center justify-center gap-2 rounded-full bg-[#111318] px-6 py-3.5 text-sm font-semibold text-white transition-colors hover:bg-[#6251E8]"
               >
                 <MessageCircle className="h-4 w-4" aria-hidden="true" />
                 <span>Chat Directly on WhatsApp</span>
               </a>
             </div>
 
-            <div className="overflow-hidden rounded-3xl border border-white/10 bg-[#121418]">
+            <div className="overflow-hidden rounded-3xl border border-[#E6E8EF] bg-white">
               <iframe
                 title="Mahazna International head office map"
                 src={COMPANY.mapEmbed}

@@ -7,11 +7,11 @@ import { PRODUCT_CATEGORIES, PRODUCTS, type ProductItem } from '../data/mahaznaD
 
 function ProductCard({ product }: { product: ProductItem }) {
   return (
-    <article className="card-zoom flex h-full flex-col overflow-hidden rounded-3xl border border-[#E5E7EB] bg-white text-[#0A0B0D] shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-xl">
+    <article className="card-zoom flex h-full flex-col overflow-hidden rounded-2xl border border-[#E6E8EF] bg-white transition-shadow duration-200 hover:shadow-lg">
       <div className="relative aspect-[4/3] w-full overflow-hidden">
         <SafeImage src={product.img} alt={product.name} className="h-full w-full" />
         <div
-          className="absolute inset-0 bg-gradient-to-t from-[#0A0B0D]/80 via-transparent to-transparent"
+          className="absolute inset-0 bg-gradient-to-t from-[#0A0B10]/75 via-transparent to-transparent"
           aria-hidden="true"
         />
         <span className="absolute bottom-3 left-5 text-xs font-semibold uppercase tracking-[0.14em] text-white">
@@ -19,18 +19,18 @@ function ProductCard({ product }: { product: ProductItem }) {
         </span>
       </div>
 
-      <div className="flex flex-1 flex-col p-7">
-        <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#E5383B]">
+      <div className="flex flex-1 flex-col p-6">
+        <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#6251E8]">
           {product.categoryGroupLabel}
         </p>
-        <h2 className="mt-2 font-display text-xl font-bold text-[#0A0B0D]">{product.name}</h2>
-        <p className="mt-2.5 text-sm leading-relaxed text-[#4B5563]">{product.desc}</p>
+        <h2 className="mt-2 font-display text-xl font-bold text-[#111318]">{product.name}</h2>
+        <p className="mt-2.5 text-sm leading-relaxed text-[#646873]">{product.desc}</p>
 
-        <dl className="mt-5 divide-y divide-[#E5E7EB] rounded-2xl border border-[#E5E7EB] bg-[#F8F9FA] text-xs sm:text-sm">
+        <dl className="mt-5 divide-y divide-[#E6E8EF] rounded-xl border border-[#E6E8EF] bg-[#F5F6FA] text-xs sm:text-sm">
           {product.specs.map((spec) => (
-            <div key={spec.label} className="flex items-center justify-between gap-4 px-4 py-2.5">
-              <dt className="shrink-0 font-semibold text-[#0A0B0D]">{spec.label}</dt>
-              <dd className="text-right font-mono text-xs tabular-nums text-[#4B5563]">
+            <div key={spec.label} className="flex items-center justify-between gap-4 px-3.5 py-2.5">
+              <dt className="shrink-0 font-semibold text-[#111318]">{spec.label}</dt>
+              <dd className="text-right font-mono text-xs tabular-nums text-[#646873]">
                 {spec.value}
               </dd>
             </div>
@@ -41,7 +41,7 @@ function ProductCard({ product }: { product: ProductItem }) {
           to={`/contact?product=${encodeURIComponent(product.name)}&type=${encodeURIComponent(
             product.inquiryType
           )}`}
-          className="mt-6 inline-flex w-full items-center justify-center rounded-full bg-[#0A0B0D] px-5 py-3.5 text-sm font-semibold text-white transition-colors hover:bg-[#E5383B]"
+          className="mt-6 inline-flex w-full items-center justify-center rounded-full bg-[#111318] px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#6251E8]"
         >
           Inquire Now
         </Link>
@@ -87,52 +87,50 @@ export function ProductsPage() {
         text="Filter across our five core product categories—from Pakistani textiles, non-woven bags, and commodities to Chinese machinery and industrial supplies."
       />
 
-      <section className="bg-[#F8F9FA] py-16 text-[#0A0B0D]">
-        <div className="mx-auto max-w-[1320px] px-4 sm:px-6 lg:px-8">
-          <div
-            className="flex flex-wrap gap-2.5"
-            role="tablist"
-            aria-label="Product categories"
-          >
-            {PRODUCT_CATEGORIES.map((category) => {
-              const selected = activeCategory === category;
-              return (
-                <button
-                  key={category}
-                  type="button"
-                  role="tab"
-                  aria-selected={selected}
-                  onClick={() => handleSelectCategory(category)}
-                  className={`min-h-[42px] rounded-full px-5 py-2 text-sm font-semibold whitespace-nowrap transition-colors ${
-                    selected
-                      ? 'bg-[#E5383B] text-white'
-                      : 'border border-[#E5E7EB] bg-white text-[#4B5563] hover:border-[#0A0B0D] hover:text-[#0A0B0D]'
-                  }`}
-                >
-                  {category}
-                </button>
-              );
-            })}
-          </div>
+      <section className="mx-auto max-w-[1280px] px-4 py-12 sm:px-6 lg:px-8 lg:py-16">
+        <div
+          className="flex flex-wrap gap-2.5"
+          role="tablist"
+          aria-label="Product categories"
+        >
+          {PRODUCT_CATEGORIES.map((category) => {
+            const selected = activeCategory === category;
+            return (
+              <button
+                key={category}
+                type="button"
+                role="tab"
+                aria-selected={selected}
+                onClick={() => handleSelectCategory(category)}
+                className={`min-h-[42px] rounded-full px-5 py-2 text-sm font-semibold whitespace-nowrap transition-colors ${
+                  selected
+                    ? 'bg-[#111318] text-white'
+                    : 'border border-[#E6E8EF] bg-[#F5F6FA] text-[#646873] hover:border-[#111318] hover:text-[#111318]'
+                }`}
+              >
+                {category}
+              </button>
+            );
+          })}
+        </div>
 
-          <div className="mt-7 flex items-center justify-between border-b border-[#E5E7EB] pb-4">
-            <p className="text-sm font-medium text-[#4B5563]" aria-live="polite">
-              Showing{' '}
-              <span className="font-bold tabular-nums text-[#0A0B0D]">
-                {filteredProducts.length}
-              </span>{' '}
-              {filteredProducts.length === 1 ? 'product line' : 'product lines'}
-              {activeCategory !== 'All' ? ` in ${activeCategory}` : ' across all categories'}
-            </p>
-          </div>
+        <div className="mt-7 flex items-center justify-between border-b border-[#E6E8EF] pb-4">
+          <p className="text-sm font-medium text-[#646873]" aria-live="polite">
+            Showing{' '}
+            <span className="font-bold tabular-nums text-[#111318]">
+              {filteredProducts.length}
+            </span>{' '}
+            {filteredProducts.length === 1 ? 'product line' : 'product lines'}
+            {activeCategory !== 'All' ? ` in ${activeCategory}` : ' across all categories'}
+          </p>
+        </div>
 
-          <div className="mt-8 grid gap-7 sm:grid-cols-2 lg:grid-cols-3">
-            {filteredProducts.map((product, idx) => (
-              <Reveal key={product.name} delay={(idx % 3) * 0.04} immediate>
-                <ProductCard product={product} />
-              </Reveal>
-            ))}
-          </div>
+        <div className="mt-8 grid gap-7 sm:grid-cols-2 lg:grid-cols-3">
+          {filteredProducts.map((product, idx) => (
+            <Reveal key={product.name} delay={(idx % 3) * 0.04} immediate>
+              <ProductCard product={product} />
+            </Reveal>
+          ))}
         </div>
       </section>
     </>

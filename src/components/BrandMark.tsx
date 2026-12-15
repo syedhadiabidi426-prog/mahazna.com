@@ -13,74 +13,62 @@ export function BrandMark({
 }: BrandMarkProps) {
   const gradId = useId();
   const isLarge = size === 'lg';
-  const strokeColor = lightSurface ? '#0A0B0D' : '#FFFFFF';
-  const primaryText = lightSurface ? 'text-[#0A0B0D]' : 'text-white';
-  const subText = lightSurface ? 'text-[#6B7280]' : 'text-[#9CA3AF]';
+  const primaryText = lightSurface ? 'text-[#111318]' : 'text-white';
+  const subText = lightSurface ? 'text-[#646873]' : 'text-white/65';
 
   return (
-    <span className={`inline-flex items-center gap-3.5 whitespace-nowrap shrink-0 ${className}`}>
+    <span className={`inline-flex items-center gap-3 whitespace-nowrap shrink-0 ${className}`}>
       <svg
         viewBox="0 0 48 48"
-        className={`${isLarge ? 'h-12 w-12' : 'h-10 w-10'} shrink-0`}
+        className={`${isLarge ? 'h-11 w-11' : 'h-9 w-9'} shrink-0`}
         aria-hidden="true"
       >
         <defs>
           <linearGradient id={gradId} x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stopColor={lightSurface ? '#0A0B0D' : '#FFFFFF'} stopOpacity="0.35" />
-            <stop offset="50%" stopColor="#E5383B" stopOpacity="0.65" />
-            <stop offset="100%" stopColor={lightSurface ? '#0A0B0D' : '#FFFFFF'} stopOpacity="0.18" />
+            <stop offset="0%" stopColor="#6251E8" />
+            <stop offset="100%" stopColor="#9D8FFF" />
           </linearGradient>
         </defs>
 
-        {/* Architectural chamfered crest */}
-        <polygon
-          points="10,2 38,2 46,10 46,38 38,46 10,46 2,38 2,10"
-          fill={lightSurface ? '#F8F9FA' : '#121418'}
-          stroke={`url(#${gradId})`}
-          strokeWidth="1.5"
+        <rect
+          x="2"
+          y="2"
+          width="44"
+          height="44"
+          rx="12"
+          fill={lightSurface ? '#111318' : `url(#${gradId})`}
         />
-
-        {/* Dual-corridor sculpted M monogram */}
         <path
-          d="M12.5 33V15.5L24 27L35.5 15.5V33"
+          d="M13 32V16l11 11 11-11v16"
           fill="none"
-          stroke={strokeColor}
-          strokeWidth="2.8"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-        />
-
-        {/* Precision inner chevron & crimson meridian line */}
-        <path
-          d="M18 19L24 25L30 19"
-          fill="none"
-          stroke="#E5383B"
-          strokeWidth="2"
+          stroke="#FFFFFF"
+          strokeWidth="3"
           strokeLinecap="round"
           strokeLinejoin="round"
         />
         <line
-          x1="15"
-          y1="36.5"
-          x2="33"
-          y2="36.5"
-          stroke="#E5383B"
-          strokeWidth="2.2"
+          x1="17"
+          y1="35.5"
+          x2="31"
+          y2="35.5"
+          stroke="#FFFFFF"
+          strokeOpacity="0.6"
+          strokeWidth="2"
           strokeLinecap="round"
         />
       </svg>
 
       <span className="flex flex-col justify-center text-left">
         <span
-          className={`font-display font-extrabold uppercase leading-none tracking-[0.14em] ${
-            isLarge ? 'text-[20px]' : 'text-[17px]'
+          className={`font-display font-bold leading-none tracking-tight ${
+            isLarge ? 'text-[19px]' : 'text-[16px]'
           } ${primaryText}`}
         >
           Mahazna
         </span>
         <span
-          className={`mt-1.5 font-sans font-semibold uppercase leading-none tracking-[0.34em] ${
-            isLarge ? 'text-[10.5px]' : 'text-[9.5px]'
+          className={`mt-1 font-sans font-semibold uppercase leading-none tracking-[0.26em] ${
+            isLarge ? 'text-[10px]' : 'text-[9px]'
           } ${subText}`}
         >
           International

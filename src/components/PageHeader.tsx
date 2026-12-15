@@ -12,23 +12,24 @@ export function PageHeader({
   text,
 }: PageHeaderProps) {
   return (
-    <section className="relative overflow-hidden border-b border-white/10 bg-[#0A0B0D]">
-      <div
-        className="pointer-events-none absolute -top-24 right-0 h-80 w-80 rounded-full bg-[#E5383B]/10 blur-3xl"
-        aria-hidden="true"
-      />
-      <div className="relative mx-auto max-w-[1320px] px-4 py-16 sm:px-6 md:py-24 lg:px-8">
+    <section
+      className="relative overflow-hidden text-white"
+      style={{
+        background:
+          'linear-gradient(180deg, #0A0B10 0%, #0A0B10 42%, #3B2FA3 78%, #8F82F8 93%, #FFFFFF 100%)',
+      }}
+    >
+      <div className="relative mx-auto max-w-[1280px] px-4 pt-16 pb-24 sm:px-6 md:pt-24 md:pb-28 lg:px-8">
         <Reveal>
-          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#E5383B]">
+          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-white/75">
             {eyebrow}
           </p>
-          <h1 className="mt-4 max-w-4xl font-display text-4xl font-bold tracking-tight text-white sm:text-5xl md:text-6xl lg:text-[64px] lg:leading-[1.04]">
+          <h1 className="mt-4 max-w-4xl font-display text-4xl font-bold tracking-[-0.03em] text-white sm:text-5xl md:text-6xl lg:text-[62px] lg:leading-[1.06]">
             {title}
           </h1>
-          <p className="mt-5 max-w-2xl text-base leading-relaxed text-[#9CA3AF] sm:text-lg">
+          <p className="mt-5 max-w-2xl text-base leading-relaxed text-white/80 sm:text-lg">
             {text}
           </p>
-          <div className="mt-8 h-[2px] w-16 bg-[#E5383B]" aria-hidden="true" />
         </Reveal>
       </div>
     </section>

@@ -23,10 +23,10 @@ export function SafeImage({
       <div
         role="img"
         aria-label={alt}
-        className={`flex flex-col items-center justify-center gap-2 bg-[#191C22] text-[#9CA3AF] ${className}`}
+        className={`flex flex-col items-center justify-center gap-2 bg-[#F5F6FA] text-[#646873] ${className}`}
       >
-        <ImageIcon className="h-7 w-7 text-[#E5383B]" aria-hidden="true" />
-        <span className="px-4 text-center text-xs font-medium text-[#9CA3AF]">
+        <ImageIcon className="h-7 w-7 text-[#6251E8]" aria-hidden="true" />
+        <span className="px-4 text-center text-xs font-medium text-[#646873]">
           {label ?? alt}
         </span>
       </div>
@@ -34,7 +34,7 @@ export function SafeImage({
   }
 
   return (
-    <div className={`relative overflow-hidden bg-[#191C22] ${className}`}>
+    <div className={`relative overflow-hidden bg-[#F5F6FA] ${className}`}>
       <img
         src={src}
         alt={alt}

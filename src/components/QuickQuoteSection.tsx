@@ -4,7 +4,7 @@ import { COMPANY, PRODUCT_CATEGORIES, WHATSAPP_DEFAULT_URL } from '../data/mahaz
 import { Reveal } from './Reveal';
 
 const FIELD_CLASS =
-  'mt-2 w-full rounded-xl border border-white/15 bg-[#0A0B0D] px-4 py-3 text-sm text-white placeholder:text-[#6B7280] transition-colors focus:border-[#E5383B] focus:outline-none';
+  'mt-2 w-full rounded-xl border border-[#E6E8EF] bg-[#F5F6FA] px-4 py-3 text-sm text-[#111318] placeholder:text-[#646873] transition-colors focus:border-[#6251E8] focus:bg-white focus:outline-none';
 
 export function QuickQuoteSection() {
   const [sent, setSent] = useState(false);
@@ -36,28 +36,28 @@ export function QuickQuoteSection() {
 
   return (
     <section
-      className="bg-[#0A0B0D] py-20 text-white lg:py-28"
+      className="bg-[#F5F6FA] py-20 text-[#111318] lg:py-28"
       aria-labelledby="quote-heading"
     >
-      <div className="mx-auto max-w-[1320px] px-4 sm:px-6 lg:px-8">
+      <div className="mx-auto max-w-[1280px] px-4 sm:px-6 lg:px-8">
         <div className="grid items-center gap-12 lg:grid-cols-12">
           <Reveal className="lg:col-span-5">
-            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#E5383B]">
+            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#646873]">
               Quick Trade Desk
             </p>
             <h2
               id="quote-heading"
-              className="mt-3 font-display text-3xl font-bold tracking-tight text-white md:text-5xl"
+              className="mt-3 font-display text-3xl font-bold tracking-[-0.025em] text-[#111318] md:text-5xl"
             >
-              Request a Quick Trade Quote
+              Request a <span className="text-[#6251E8]">Quick Trade Quote.</span>
             </h2>
-            <p className="mt-4 text-base leading-relaxed text-[#9CA3AF] sm:text-lg">
+            <p className="mt-4 text-base leading-relaxed text-[#646873] sm:text-lg">
               Four fields, no account. Tell us what you need to buy or sell and we come back with
               price, terms and timeline.
             </p>
 
-            <div className="mt-7 flex items-center gap-3 text-sm font-semibold text-white">
-              <Clock className="h-5 w-5 text-[#E5383B]" aria-hidden="true" />
+            <div className="mt-7 flex items-center gap-3 text-sm font-semibold text-[#111318]">
+              <Clock className="h-5 w-5 text-[#6251E8]" aria-hidden="true" />
               <span>Quotation within 24 hours</span>
             </div>
 
@@ -65,9 +65,9 @@ export function QuickQuoteSection() {
               href={WHATSAPP_DEFAULT_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className="mt-7 inline-flex items-center gap-2.5 rounded-full border border-white/15 bg-[#121418] px-6 py-3 text-sm font-semibold text-white whitespace-nowrap transition-colors hover:border-[#E5383B] hover:bg-[#191C22]"
+              className="mt-7 inline-flex items-center gap-2.5 rounded-full border border-[#E6E8EF] bg-white px-6 py-3 text-sm font-semibold text-[#111318] whitespace-nowrap transition-colors hover:border-[#111318]"
             >
-              <MessageCircle className="h-4 w-4 text-[#E5383B]" aria-hidden="true" />
+              <MessageCircle className="h-4 w-4 text-[#6251E8]" aria-hidden="true" />
               <span className="tabular-nums">WhatsApp desk: {COMPANY.phone}</span>
             </a>
           </Reveal>
@@ -75,10 +75,10 @@ export function QuickQuoteSection() {
           <Reveal delay={0.08} className="lg:col-span-7">
             <form
               onSubmit={handleSubmit}
-              className="rounded-3xl border border-white/10 bg-[#121418] p-7 sm:p-10"
+              className="rounded-3xl border border-[#E6E8EF] bg-white p-7 shadow-xs sm:p-10"
             >
               <div className="grid gap-5 sm:grid-cols-2">
-                <label className="block text-sm font-semibold text-white">
+                <label className="block text-sm font-semibold text-[#111318]">
                   Product / Category
                   <select name="product" required defaultValue="" className={FIELD_CLASS}>
                     <option value="" disabled>
@@ -92,7 +92,7 @@ export function QuickQuoteSection() {
                   </select>
                 </label>
 
-                <label className="block text-sm font-semibold text-white">
+                <label className="block text-sm font-semibold text-[#111318]">
                   Target quantity / MOQ
                   <input
                     name="qty"
@@ -102,7 +102,7 @@ export function QuickQuoteSection() {
                   />
                 </label>
 
-                <label className="block text-sm font-semibold text-white">
+                <label className="block text-sm font-semibold text-[#111318]">
                   Destination port / city
                   <input
                     name="port"
@@ -112,7 +112,7 @@ export function QuickQuoteSection() {
                   />
                 </label>
 
-                <label className="block text-sm font-semibold text-white">
+                <label className="block text-sm font-semibold text-[#111318]">
                   WhatsApp number or email
                   <input
                     name="contact"
@@ -125,7 +125,7 @@ export function QuickQuoteSection() {
 
               <button
                 type="submit"
-                className="mt-7 inline-flex w-full items-center justify-center rounded-full bg-[#E5383B] px-7 py-3.5 text-sm font-semibold text-white transition-colors hover:bg-[#C8282B] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+                className="mt-7 inline-flex w-full items-center justify-center rounded-full bg-[#111318] px-7 py-3.5 text-sm font-semibold text-white transition-colors hover:bg-[#6251E8] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#6251E8]"
               >
                 Get Instant Quote
               </button>
@@ -133,9 +133,9 @@ export function QuickQuoteSection() {
               {sent && (
                 <p
                   role="status"
-                  className="mt-4 flex items-start gap-2.5 rounded-xl border border-white/15 bg-[#0A0B0D] p-3.5 text-sm text-white"
+                  className="mt-4 flex items-start gap-2.5 rounded-xl border border-[#E6E8EF] bg-[#F5F6FA] p-3.5 text-sm text-[#111318]"
                 >
-                  <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#E5383B]" aria-hidden="true" />
+                  <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#6251E8]" aria-hidden="true" />
                   <span>
                     WhatsApp opened with your details filled in. Press send there and we will reply
                     within 24 hours.
