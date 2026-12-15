@@ -12,7 +12,7 @@ const ICON_MAP = {
 export function ComplianceSection() {
   return (
     <section
-      className="relative flex min-h-[640px] w-full items-center border-t border-[#E6E8EF] bg-white py-20 text-[#111318] lg:py-24"
+      className="relative flex w-full items-center overflow-hidden border-t border-[#E6E8EF] bg-white py-16 text-[#111318] sm:py-20 lg:min-h-[640px] lg:py-24"
       aria-labelledby="trust-heading"
     >
       <div
@@ -21,7 +21,7 @@ export function ComplianceSection() {
       />
 
       <div className="relative mx-auto w-full max-w-[1280px] px-4 sm:px-6 lg:px-8">
-        <div className="grid items-start gap-12 lg:grid-cols-12">
+        <div className="grid items-start gap-10 lg:grid-cols-12 lg:gap-12">
           {/* Left Architectural Heading + Light PK ↔ CN Metrics Grid */}
           <Reveal className="lg:col-span-5">
             <div className="flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.18em] text-[#6251E8]">
@@ -32,7 +32,7 @@ export function ComplianceSection() {
 
             <h2
               id="trust-heading"
-              className="mt-4 font-display text-3xl font-bold leading-[1.1] tracking-[-0.025em] text-[#111318] md:text-5xl"
+              className="mt-4 font-display text-3xl font-bold leading-[1.1] tracking-[-0.025em] text-[#111318] md:text-4xl lg:text-5xl"
             >
               Regulatory Compliance &amp;{' '}
               <span className="text-[#6251E8]">Quality Assurance.</span>
@@ -44,13 +44,13 @@ export function ComplianceSection() {
             </p>
 
             {/* Light 2x2 Architectural Metrics Panel */}
-            <dl className="mt-9 grid grid-cols-2 overflow-hidden rounded-3xl border border-[#E6E8EF] bg-[#F5F4FE]">
+            <dl className="mt-9 grid grid-cols-1 overflow-hidden rounded-3xl border border-[#E6E8EF] bg-[#F5F4FE] sm:grid-cols-2">
               {KEY_METRICS.map((metric, idx) => (
                 <div
                   key={metric.label}
-                  className={`p-6 ${idx < 2 ? 'border-b border-[#E6E8EF]' : ''} ${
-                    idx % 2 === 0 ? 'border-r border-[#E6E8EF]' : ''
-                  }`}
+                  className={`border-[#E6E8EF] p-5 sm:p-6 ${
+                    idx < KEY_METRICS.length - 1 ? 'border-b' : ''
+                  } ${idx >= 2 ? 'sm:border-b-0' : ''} ${idx % 2 === 0 ? 'sm:border-r' : ''}`}
                 >
                   <dd className="font-display text-xl font-bold tabular-nums text-[#111318] sm:text-2xl">
                     {metric.value}

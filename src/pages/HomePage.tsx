@@ -42,7 +42,7 @@ export function HomePage() {
     <>
       {/* 1. HERO — FULL-BLEED ATMOSPHERIC DARK-TO-INDIGO SHOWCASE */}
       <section
-        className="relative flex min-h-[640px] w-full items-center overflow-hidden text-white"
+        className="relative flex w-full items-center overflow-hidden text-white sm:min-h-[580px] lg:min-h-[640px]"
         style={{
           background:
             'linear-gradient(180deg, #0A0B10 0%, #0A0B10 46%, #4537B8 78%, #9D91FA 91%, #FFFFFF 100%)',
@@ -66,14 +66,14 @@ export function HomePage() {
           aria-hidden="true"
         />
 
-        <div className="relative mx-auto w-full max-w-[1280px] px-4 pt-16 pb-14 sm:px-6 md:pt-20 md:pb-16 lg:px-8">
-          <div className="grid items-start gap-10 lg:grid-cols-12">
+        <div className="relative mx-auto w-full max-w-[1280px] px-4 pt-12 pb-12 sm:px-6 sm:pt-16 sm:pb-14 md:pt-20 md:pb-16 lg:px-8">
+          <div className="grid items-start gap-8 lg:grid-cols-12 lg:gap-10">
             <div className="lg:col-span-7">
-              <p className="text-xs font-semibold tracking-[0.16em] uppercase text-white/75">
+              <p className="text-[11px] font-semibold tracking-[0.16em] uppercase text-white/75 sm:text-xs">
                 FBR &amp; PSW Registered Trading House · Karachi, Pakistan
               </p>
 
-              <h1 className="mt-5 font-display text-4xl font-bold leading-[1.04] tracking-[-0.035em] text-white sm:text-6xl lg:text-[64px]">
+              <h1 className="mt-4 font-display text-[34px] font-bold leading-[1.06] tracking-[-0.035em] text-white sm:mt-5 sm:text-5xl md:text-6xl lg:text-[64px] lg:leading-[1.04]">
                 <span className="block">Global Trade.</span>
                 <span className="block">Built on Trust</span>
                 <span className="block text-[#9D8FFF]">&amp; Quality.</span>
@@ -108,30 +108,30 @@ export function HomePage() {
             </div>
           </div>
 
-          <div className="mt-16 flex flex-col items-start justify-between gap-8 pt-6 md:mt-20 lg:flex-row lg:items-end">
-            <div className="flex flex-wrap items-center gap-4 text-[#111318]">
+          <div className="mt-12 flex flex-col items-start justify-between gap-6 pt-4 sm:mt-16 sm:gap-8 sm:pt-6 md:mt-20 lg:flex-row lg:items-end">
+            <div className="flex flex-wrap items-center gap-3.5 text-[#111318] sm:gap-4">
               <div className="flex -space-x-2.5">
                 {heroPreviewThumbs.map((thumb) => (
                   <img
                     key={thumb.alt}
                     src={thumb.src}
                     alt={thumb.alt}
-                    className="h-10 w-10 rounded-full border-2 border-white object-cover shadow-xs"
+                    className="h-9 w-9 rounded-full border-2 border-white object-cover shadow-xs sm:h-10 sm:w-10"
                   />
                 ))}
               </div>
               <div>
-                <p className="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-[#6251E8]">
-                  <ShieldCheck className="h-3.5 w-3.5" aria-hidden="true" />
+                <p className="flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wider text-[#6251E8] sm:text-xs">
+                  <ShieldCheck className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
                   <span>PK ↔ CN Dual Trade Corridor</span>
                 </p>
-                <p className="mt-0.5 text-sm font-semibold text-[#111318]">
+                <p className="mt-0.5 text-xs font-semibold text-[#111318] sm:text-sm">
                   100% Pre-Shipment Inspection · FOB / CIF / CNF
                 </p>
               </div>
             </div>
 
-            <div className="flex flex-wrap items-end gap-5">
+            <div className="flex w-full flex-wrap items-center justify-between gap-4 sm:w-auto sm:items-end sm:gap-5">
               <Link
                 to="/services"
                 className="inline-flex items-center gap-1.5 border-b border-[#111318] pb-0.5 text-sm font-semibold text-[#111318] whitespace-nowrap transition-colors hover:border-[#6251E8] hover:text-[#6251E8]"
@@ -140,12 +140,12 @@ export function HomePage() {
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </Link>
 
-              <div className="flex items-center gap-3">
+              <div className="flex items-center gap-2.5 sm:gap-3">
                 {heroPreviewThumbs.map((thumb) => (
                   <Link
                     key={thumb.alt}
                     to="/products"
-                    className="card-zoom block h-16 w-16 overflow-hidden rounded-2xl border border-[#E6E8EF] bg-white shadow-sm sm:h-20 sm:w-20"
+                    className="card-zoom block h-14 w-14 overflow-hidden rounded-xl border border-[#E6E8EF] bg-white shadow-sm sm:h-20 sm:w-20 sm:rounded-2xl"
                   >
                     <SafeImage src={thumb.src} alt={thumb.alt} className="h-full w-full" />
                   </Link>
@@ -157,7 +157,7 @@ export function HomePage() {
       </section>
 
       {/* 2. ABOUT US — EDITORIAL SPLIT + ARCHITECTURAL PHOTO COLLAGE (SAME FULL SCALE) */}
-      <section className="arch-grid relative flex min-h-[640px] w-full items-center border-t border-[#E6E8EF] bg-white py-20 lg:py-24">
+      <section className="arch-grid relative flex w-full items-center overflow-hidden border-t border-[#E6E8EF] bg-white py-16 sm:py-20 lg:min-h-[640px] lg:py-24">
         <div
           className="pointer-events-none absolute top-0 right-0 h-[360px] w-[520px] opacity-40"
           style={{
@@ -234,57 +234,77 @@ export function HomePage() {
               </div>
             </Reveal>
 
-            {/* Right Architectural Photo Collage */}
+            {/* Right Architectural 3-Photo Bento Showcase */}
             <Reveal delay={0.08} className="lg:col-span-6">
-              <div className="relative pb-8 sm:pb-12 sm:pl-6">
+              <div className="relative space-y-4">
                 <div
-                  className="dot-matrix pointer-events-none absolute -top-6 -right-4 h-40 w-40 opacity-80"
+                  className="dot-matrix pointer-events-none absolute -top-5 -right-5 hidden h-36 w-36 opacity-75 sm:block"
                   aria-hidden="true"
                 />
 
-                <div className="card-zoom relative overflow-hidden rounded-3xl border border-[#E6E8EF] bg-[#0A0B10] shadow-xl">
+                {/* Top Full-Width Feature Visual */}
+                <div className="card-zoom relative overflow-hidden rounded-3xl border border-[#E6E8EF] bg-[#0A0B10] shadow-lg">
                   <SafeImage
                     src="/images/corridor-trade.jpg"
                     alt="International container shipping corridor managed by Mahazna International"
-                    className="aspect-[16/11] w-full"
+                    className="aspect-[16/10] w-full"
                   />
                   <div
-                    className="absolute inset-0 bg-gradient-to-t from-[#0A0B10]/85 via-[#0A0B10]/20 to-transparent"
+                    className="absolute inset-0 bg-gradient-to-t from-[#0A0B10]/95 via-[#0A0B10]/30 to-transparent"
                     aria-hidden="true"
                   />
-                  <div className="absolute inset-x-6 bottom-6 flex flex-wrap items-end justify-between gap-4 text-white">
+                  <div className="absolute inset-x-4 bottom-4 flex flex-wrap items-end justify-between gap-2 text-white sm:inset-x-6 sm:bottom-6 sm:gap-4">
                     <div>
-                      <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#9D8FFF]">
+                      <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#9D8FFF] sm:text-xs">
                         Karachi Headquarters
                       </p>
-                      <p className="mt-1 font-display text-lg font-bold">
+                      <p className="mt-1 font-display text-base font-bold sm:text-xl">
                         FBR &amp; PSW Registered Trading House
                       </p>
                     </div>
-                    <span className="inline-flex items-center gap-1.5 text-xs font-medium text-white/80">
-                      <MapPin className="h-3.5 w-3.5 text-[#9D8FFF]" aria-hidden="true" />
+                    <span className="inline-flex items-center gap-1.5 text-xs font-medium text-white/90">
+                      <MapPin className="h-3.5 w-3.5 shrink-0 text-[#9D8FFF]" aria-hidden="true" />
                       <span>F.B. Area, Karachi</span>
                     </span>
                   </div>
                 </div>
 
-                {/* Staggered Secondary Inset Visual */}
-                <div className="mt-5 grid grid-cols-12 gap-4 sm:-mt-10 sm:mr-6 sm:ml-0">
-                  <div className="card-zoom relative col-span-7 overflow-hidden rounded-2xl border-4 border-white bg-white shadow-lg">
+                {/* Bottom Two Clean Aligned Cards (Zero Overlap) */}
+                <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                  <div className="card-zoom flex flex-col overflow-hidden rounded-2xl border border-[#E6E8EF] bg-white shadow-xs transition-shadow duration-200 hover:shadow-md">
                     <SafeImage
                       src="/images/textiles-fabrics.jpg"
                       alt="Certified Pakistani textile fabrics"
                       className="aspect-[16/10] w-full"
                     />
-                  </div>
-                  <div className="col-span-5 flex flex-col justify-between rounded-2xl border border-[#E6E8EF] bg-white p-5 shadow-lg">
-                    <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#6251E8]">
-                      Trade Model
-                    </p>
-                    <div>
-                      <p className="font-display text-xl font-bold text-[#111318]">Two-Way</p>
+                    <div className="border-t border-[#E6E8EF] p-4 sm:p-5">
+                      <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#6251E8]">
+                        Global Supply
+                      </p>
+                      <p className="mt-1 font-display text-base font-bold text-[#111318]">
+                        Pakistan Exports
+                      </p>
                       <p className="mt-1 text-xs leading-relaxed text-[#646873]">
-                        Export management &amp; direct factory procurement under one roof.
+                        Certified textiles, non-woven bags &amp; commodities.
+                      </p>
+                    </div>
+                  </div>
+
+                  <div className="card-zoom flex flex-col overflow-hidden rounded-2xl border border-[#E6E8EF] bg-white shadow-xs transition-shadow duration-200 hover:shadow-md">
+                    <SafeImage
+                      src="/images/packaging-machinery.jpg"
+                      alt="China industrial machinery and procurement"
+                      className="aspect-[16/10] w-full"
+                    />
+                    <div className="border-t border-[#E6E8EF] p-4 sm:p-5">
+                      <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#6251E8]">
+                        Two-Way Trade Model
+                      </p>
+                      <p className="mt-1 font-display text-base font-bold text-[#111318]">
+                        China Procurement
+                      </p>
+                      <p className="mt-1 text-xs leading-relaxed text-[#646873]">
+                        Export management &amp; direct factory sourcing under one roof.
                       </p>
                     </div>
                   </div>
@@ -297,7 +317,7 @@ export function HomePage() {
 
       {/* 3. CORE TRADE PILLARS — ASYMMETRIC ARCHITECTURAL BENTO (FULL-BLEED SCALE) */}
       <section
-        className="relative flex min-h-[640px] w-full items-center overflow-hidden border-t border-[#E6E8EF] py-20 lg:py-24"
+        className="relative flex w-full items-center overflow-hidden border-t border-[#E6E8EF] py-16 sm:py-20 lg:min-h-[640px] lg:py-24"
         style={{
           background: 'linear-gradient(135deg, #F5F4FE 0%, #F7F8FC 55%, #EEF0FA 100%)',
         }}
@@ -336,7 +356,7 @@ export function HomePage() {
           </Reveal>
 
           {/* Asymmetric 2-Row Bento Grid */}
-          <div className="mt-12 grid gap-6 lg:grid-cols-12">
+          <div className="mt-10 grid gap-6 sm:mt-12 lg:grid-cols-12">
             {/* Top 2 Large Featured Visual Panels */}
             {TRADE_PILLARS.slice(0, 2).map((pillar, idx) => (
               <Reveal key={pillar.title} delay={idx * 0.06} className="lg:col-span-6">
@@ -344,22 +364,22 @@ export function HomePage() {
                   <SafeImage
                     src={pillar.img}
                     alt={pillar.title}
-                    className="aspect-[16/10] w-full"
+                    className="aspect-[4/3] min-h-[250px] w-full sm:aspect-[16/10]"
                   />
                   <div
                     className="absolute inset-0 bg-gradient-to-t from-[#0A0B10]/95 via-[#0A0B10]/45 to-transparent"
                     aria-hidden="true"
                   />
-                  <div className="absolute inset-x-0 bottom-0 p-7 text-white sm:p-8">
+                  <div className="absolute inset-x-0 bottom-0 p-5 text-white sm:p-8">
                     <div className="flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.16em] text-[#9D8FFF]">
                       <span className="font-mono tabular-nums">{pillar.num}</span>
                       <span className="h-[1px] w-6 bg-[#9D8FFF]/60" aria-hidden="true" />
                       <span>{pillar.focusArea}</span>
                     </div>
-                    <h3 className="mt-2 font-display text-2xl font-bold text-white sm:text-3xl">
+                    <h3 className="mt-2 font-display text-xl font-bold text-white sm:text-3xl">
                       {pillar.title}
                     </h3>
-                    <p className="mt-2 max-w-lg text-sm leading-relaxed text-white/80">
+                    <p className="mt-1.5 max-w-lg text-xs leading-relaxed text-white/85 sm:mt-2 sm:text-sm">
                       {pillar.text}
                     </p>
                   </div>
@@ -375,7 +395,7 @@ export function HomePage() {
                     <SafeImage
                       src={pillar.img}
                       alt={pillar.title}
-                      className="h-48 w-full sm:h-full"
+                      className="h-48 w-full sm:h-full sm:min-h-[220px]"
                     />
                   </div>
                   <div className="flex flex-col justify-between p-6 sm:col-span-7 sm:p-7">
@@ -426,7 +446,7 @@ export function HomePage() {
       </section>
 
       {/* 4. PRODUCT PORTFOLIO — STAGGERED LIGHT GALLERY MOSAIC (FULL-BLEED SCALE) */}
-      <section className="relative flex min-h-[640px] w-full items-center bg-white py-20 lg:py-24">
+      <section className="relative flex w-full items-center overflow-hidden bg-white py-16 sm:py-20 lg:min-h-[640px] lg:py-24">
         <div
           className="dot-matrix pointer-events-none absolute top-0 left-0 h-56 w-64 opacity-45"
           aria-hidden="true"
@@ -456,18 +476,18 @@ export function HomePage() {
             </div>
           </Reveal>
 
-          <div className="mt-12 grid items-stretch gap-6 lg:grid-cols-12">
+          <div className="mt-10 grid items-stretch gap-6 sm:mt-12 lg:grid-cols-12">
             {/* Lead Light Showcase Card */}
             <Reveal className="lg:col-span-6">
               <article className="card-zoom flex h-full flex-col overflow-hidden rounded-3xl border border-[#E6E8EF] bg-[#F5F6FA] transition-shadow duration-200 hover:shadow-md">
-                <div className="relative min-h-[260px] flex-1 overflow-hidden">
+                <div className="relative min-h-[220px] flex-1 overflow-hidden sm:min-h-[280px]">
                   <SafeImage
                     src={leadCategory.img}
                     alt={leadCategory.title}
                     className="h-full w-full"
                   />
                 </div>
-                <div className="border-t border-[#E6E8EF] bg-white p-7 sm:p-8">
+                <div className="border-t border-[#E6E8EF] bg-white p-6 sm:p-8">
                   <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#6251E8]">
                     {leadCategory.corridor}
                   </p>
@@ -497,7 +517,7 @@ export function HomePage() {
                     <SafeImage
                       src={wideCategory.img}
                       alt={wideCategory.title}
-                      className="h-52 w-full sm:h-full"
+                      className="h-52 w-full sm:h-full sm:min-h-[210px]"
                     />
                   </div>
                   <div className="flex flex-col justify-between p-6 sm:col-span-7 sm:p-7">
@@ -559,7 +579,7 @@ export function HomePage() {
       </section>
 
       {/* 5. GLOBAL REACH · DUAL-CORRIDOR SHOWCASE (LIGHT ARCHITECTURAL ATLAS, FULL-BLEED SCALE) */}
-      <section className="arch-grid relative flex min-h-[640px] w-full items-center border-t border-[#E6E8EF] bg-[#F5F6FA] py-20 text-[#111318] lg:py-24">
+      <section className="arch-grid relative flex w-full items-center overflow-hidden border-t border-[#E6E8EF] bg-[#F5F6FA] py-16 text-[#111318] sm:py-20 lg:min-h-[640px] lg:py-24">
         <div
           className="pointer-events-none absolute top-0 left-1/2 h-[380px] w-[760px] -translate-x-1/2 opacity-50"
           style={{
@@ -571,13 +591,13 @@ export function HomePage() {
 
         <div className="relative mx-auto w-full max-w-[1280px] px-4 sm:px-6 lg:px-8">
           <Reveal>
-            <div className="grid items-end gap-8 lg:grid-cols-12">
+            <div className="grid items-end gap-6 lg:grid-cols-12 lg:gap-8">
               <div className="lg:col-span-7">
                 <p className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.18em] text-[#6251E8]">
-                  <Earth className="h-4 w-4" aria-hidden="true" />
+                  <Earth className="h-4 w-4 shrink-0" aria-hidden="true" />
                   <span>Global Reach · Dual-Corridor Advantage</span>
                 </p>
-                <h2 className="mt-3 font-display text-3xl font-bold leading-tight tracking-[-0.025em] text-[#111318] md:text-5xl">
+                <h2 className="mt-3 font-display text-3xl font-bold leading-tight tracking-[-0.025em] text-[#111318] md:text-4xl lg:text-5xl">
                   Connecting Pakistan’s manufacturing to global markets &amp; China’s industry to
                   Pakistan
                 </h2>
@@ -592,19 +612,21 @@ export function HomePage() {
           </Reveal>
 
           <Reveal delay={0.08}>
-            <div className="relative mt-12 overflow-hidden rounded-3xl border border-[#E6E8EF] bg-white shadow-sm">
-              <SafeImage
-                src={SITE_IMAGES.corridor}
-                alt="Illuminated international deep-sea container port terminal at blue-hour dusk"
-                className="aspect-[16/7] min-h-[260px] w-full"
-              />
-              <div
-                className="absolute inset-0 bg-gradient-to-t from-[#0A0B10]/80 via-[#0A0B10]/20 to-transparent"
-                aria-hidden="true"
-              />
-              <div className="absolute inset-x-4 bottom-4 flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-white/25 bg-white/95 px-6 py-4 text-[#111318] shadow-lg backdrop-blur-md sm:inset-x-6 sm:bottom-6">
+            <div className="relative mt-10 overflow-hidden rounded-3xl border border-[#E6E8EF] bg-white shadow-sm sm:mt-12">
+              <div className="relative">
+                <SafeImage
+                  src={SITE_IMAGES.corridor}
+                  alt="Illuminated international deep-sea container port terminal at blue-hour dusk"
+                  className="aspect-[16/9] w-full sm:aspect-[16/7] sm:min-h-[280px]"
+                />
+                <div
+                  className="pointer-events-none absolute inset-0 hidden bg-gradient-to-t from-[#0A0B10]/70 via-[#0A0B10]/15 to-transparent sm:block"
+                  aria-hidden="true"
+                />
+              </div>
+              <div className="flex flex-wrap items-center justify-between gap-4 border-t border-[#E6E8EF] bg-white p-5 text-[#111318] sm:absolute sm:inset-x-6 sm:bottom-6 sm:rounded-2xl sm:border sm:border-white/25 sm:bg-white/95 sm:px-6 sm:py-4 sm:shadow-lg sm:backdrop-blur-md">
                 <div>
-                  <p className="font-display text-lg font-bold text-[#111318] sm:text-xl">
+                  <p className="font-display text-base font-bold text-[#111318] sm:text-xl">
                     Karachi ↔ Global Ports &amp; Chinese Hubs
                   </p>
                   <p className="mt-0.5 text-xs text-[#646873] sm:text-sm">
@@ -613,7 +635,7 @@ export function HomePage() {
                 </div>
                 <Link
                   to="/suppliers"
-                  className="inline-flex items-center gap-2 rounded-full bg-[#111318] px-6 py-3 text-xs font-semibold text-white whitespace-nowrap transition-colors hover:bg-[#6251E8] sm:text-sm"
+                  className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#111318] px-6 py-3 text-xs font-semibold text-white whitespace-nowrap transition-colors hover:bg-[#6251E8] sm:w-auto sm:text-sm"
                 >
                   <span>Explore Supplier Network</span>
                   <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -625,20 +647,20 @@ export function HomePage() {
           <div className="mt-8 grid gap-6 lg:grid-cols-2">
             {[SUPPLIER_NETWORKS.pakistan, SUPPLIER_NETWORKS.china].map((region, idx) => (
               <Reveal key={region.title} delay={idx * 0.08}>
-                <div className="card-zoom grid h-full overflow-hidden rounded-3xl border border-[#E6E8EF] bg-white shadow-xs sm:grid-cols-12">
-                  <div className="relative sm:col-span-4">
+                <div className="card-zoom grid h-full overflow-hidden rounded-3xl border border-[#E6E8EF] bg-white shadow-xs sm:grid-cols-12 lg:grid-cols-1 xl:grid-cols-12">
+                  <div className="relative sm:col-span-4 lg:col-span-1 xl:col-span-4">
                     <SafeImage
                       src={region.img}
                       alt={region.title}
-                      className="h-48 w-full sm:h-full"
+                      className="h-52 w-full sm:h-full lg:h-56 xl:h-full"
                     />
                   </div>
-                  <div className="flex flex-col justify-between p-6 sm:col-span-8 sm:p-7">
+                  <div className="flex flex-col justify-between p-6 sm:col-span-8 sm:p-7 lg:col-span-1 xl:col-span-8">
                     <div>
                       <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#6251E8]">
                         {region.badge}
                       </p>
-                      <h3 className="mt-2 font-display text-2xl font-bold text-[#111318]">
+                      <h3 className="mt-2 font-display text-xl font-bold text-[#111318] sm:text-2xl">
                         {region.title}
                       </h3>
                       <p className="mt-2 text-sm leading-relaxed text-[#646873]">{region.text}</p>
@@ -684,7 +706,7 @@ export function HomePage() {
 
       {/* 8. FINAL CTA — FULL-BLEED ATMOSPHERIC TRADE BAND */}
       <section
-        className="relative flex min-h-[460px] w-full items-center overflow-hidden py-20 text-white lg:py-24"
+        className="relative flex w-full items-center overflow-hidden py-16 text-white sm:py-20 lg:min-h-[460px] lg:py-24"
         style={{
           background: 'linear-gradient(135deg, #0A0B10 0%, #17143A 55%, #3B2FA3 100%)',
         }}

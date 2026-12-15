@@ -53,7 +53,7 @@ export function SuppliersPage() {
                     <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#646873]">
                       Key Manufacturing &amp; Sourcing Hubs
                     </p>
-                    <ul className="mt-3 grid grid-cols-2 gap-3">
+                    <ul className="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-2">
                       {region.cities.map((city) => (
                         <li
                           key={city}
@@ -98,10 +98,10 @@ export function SuppliersPage() {
             <div className="mt-8 flex justify-center">
               <a
                 href={`mailto:${COMPANY.email}?subject=Supplier%20Partnership%20Profile`}
-                className="inline-flex items-center gap-2 rounded-full bg-white px-7 py-3.5 text-sm font-semibold text-[#0A0B10] whitespace-nowrap transition-colors hover:bg-[#8B7DF8] hover:text-white"
+                className="inline-flex max-w-full flex-wrap items-center justify-center gap-2 rounded-full bg-white px-6 py-3.5 text-center text-xs font-semibold text-[#0A0B10] transition-colors hover:bg-[#8B7DF8] hover:text-white sm:px-7 sm:text-sm"
               >
-                <Mail className="h-4 w-4" aria-hidden="true" />
-                <span>Send Profile to {COMPANY.email}</span>
+                <Mail className="h-4 w-4 shrink-0" aria-hidden="true" />
+                <span className="break-all sm:break-normal">Send Profile to {COMPANY.email}</span>
               </a>
             </div>
           </div>

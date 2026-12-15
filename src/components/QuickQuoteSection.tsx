@@ -1,7 +1,8 @@
 import { useState, type FormEvent } from 'react';
-import { CheckCircle2, Clock, MessageCircle } from 'lucide-react';
+import { CheckCircle2, Clock } from 'lucide-react';
 import { COMPANY, PRODUCT_CATEGORIES, WHATSAPP_DEFAULT_URL } from '../data/mahaznaData';
 import { Reveal } from './Reveal';
+import { WhatsAppIcon } from './WhatsAppIcon';
 
 const FIELD_CLASS =
   'mt-2 w-full rounded-xl border border-[#E6E8EF] bg-[#F5F6FA] px-4 py-3 text-sm text-[#111318] placeholder:text-[#646873] transition-colors focus:border-[#6251E8] focus:bg-white focus:outline-none';
@@ -36,7 +37,7 @@ export function QuickQuoteSection() {
 
   return (
     <section
-      className="arch-grid relative flex min-h-[640px] w-full items-center border-t border-[#E6E8EF] bg-[#F5F6FA] py-20 text-[#111318] lg:py-24"
+      className="arch-grid relative flex w-full items-center overflow-hidden border-t border-[#E6E8EF] bg-[#F5F6FA] py-16 text-[#111318] sm:py-20 lg:min-h-[640px] lg:py-24"
       aria-labelledby="quote-heading"
     >
       <div className="relative mx-auto w-full max-w-[1280px] px-4 sm:px-6 lg:px-8">
@@ -44,7 +45,7 @@ export function QuickQuoteSection() {
           {/* Left Framed Dark Trade Desk Card */}
           <Reveal className="lg:col-span-5">
             <div
-              className="relative flex h-full flex-col justify-between overflow-hidden rounded-3xl p-8 text-white shadow-xl sm:p-10"
+              className="relative flex h-full flex-col justify-between overflow-hidden rounded-3xl p-7 text-white shadow-xl sm:p-10"
               style={{
                 background: 'linear-gradient(155deg, #0A0B10 0%, #191540 62%, #4537B8 100%)',
               }}
@@ -66,7 +67,7 @@ export function QuickQuoteSection() {
                 </p>
 
                 <div className="mt-8 flex items-center gap-3 border-t border-white/15 pt-6 text-sm font-semibold text-white">
-                  <Clock className="h-5 w-5 text-[#9D8FFF]" aria-hidden="true" />
+                  <Clock className="h-5 w-5 shrink-0 text-[#9D8FFF]" aria-hidden="true" />
                   <span>Quotation within 24 hours</span>
                 </div>
               </div>
@@ -76,9 +77,9 @@ export function QuickQuoteSection() {
                   href={WHATSAPP_DEFAULT_URL}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex w-full items-center justify-center gap-2.5 rounded-full bg-white px-6 py-3.5 text-sm font-semibold text-[#111318] whitespace-nowrap transition-colors hover:bg-[#9D8FFF] hover:text-white"
+                  className="inline-flex w-full items-center justify-center gap-2.5 rounded-full bg-white px-5 py-3.5 text-xs font-semibold text-[#111318] whitespace-nowrap transition-colors hover:bg-[#25D366] hover:text-white sm:px-6 sm:text-sm"
                 >
-                  <MessageCircle className="h-4 w-4 text-[#6251E8]" aria-hidden="true" />
+                  <WhatsAppIcon className="h-4 w-4 shrink-0 text-[#25D366]" />
                   <span className="tabular-nums">WhatsApp desk: {COMPANY.phone}</span>
                 </a>
               </div>
@@ -89,10 +90,10 @@ export function QuickQuoteSection() {
           <Reveal delay={0.08} className="lg:col-span-7">
             <form
               onSubmit={handleSubmit}
-              className="flex h-full flex-col justify-between rounded-3xl border border-[#E6E8EF] bg-white p-8 shadow-xs sm:p-10"
+              className="flex h-full flex-col justify-between rounded-3xl border border-[#E6E8EF] bg-white p-6 shadow-xs sm:p-10"
             >
               <div>
-                <div className="mb-6 flex items-center justify-between border-b border-[#E6E8EF] pb-4">
+                <div className="mb-6 flex flex-wrap items-center justify-between gap-2 border-b border-[#E6E8EF] pb-4">
                   <h3 className="font-display text-lg font-bold text-[#111318]">
                     Specification &amp; Volume Inquiry
                   </h3>

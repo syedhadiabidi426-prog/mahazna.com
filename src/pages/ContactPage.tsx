@@ -5,12 +5,12 @@ import {
   Clock,
   Mail,
   MapPin,
-  MessageCircle,
   Phone,
   Send,
 } from 'lucide-react';
 import { PageHeader } from '../components/PageHeader';
 import { Reveal } from '../components/Reveal';
+import { WhatsAppIcon } from '../components/WhatsAppIcon';
 import { COMPANY, INQUIRY_TYPES } from '../data/mahaznaData';
 
 const INPUT_CLASS =
@@ -145,10 +145,10 @@ function TradeInquiryForm() {
         />
       </label>
 
-      <div className="mt-7 flex flex-wrap gap-3">
+      <div className="mt-7 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
         <button
           type="submit"
-          className="inline-flex items-center gap-2 rounded-full bg-[#111318] px-7 py-3.5 text-sm font-semibold text-white whitespace-nowrap transition-colors hover:bg-[#6251E8]"
+          className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#111318] px-7 py-3.5 text-sm font-semibold text-white whitespace-nowrap transition-colors hover:bg-[#6251E8] sm:w-auto"
         >
           <Send className="h-4 w-4" aria-hidden="true" />
           <span>Send Inquiry</span>
@@ -157,9 +157,9 @@ function TradeInquiryForm() {
         <button
           type="button"
           onClick={handleWhatsApp}
-          className="inline-flex items-center gap-2 rounded-full border border-[#E6E8EF] bg-white px-6 py-3.5 text-sm font-semibold text-[#111318] whitespace-nowrap transition-colors hover:border-[#111318]"
+          className="inline-flex w-full items-center justify-center gap-2 rounded-full border border-[#E6E8EF] bg-white px-6 py-3.5 text-sm font-semibold text-[#111318] whitespace-nowrap transition-colors hover:border-[#25D366] hover:bg-[#25D366] hover:text-white sm:w-auto"
         >
-          <MessageCircle className="h-4 w-4 text-[#6251E8]" aria-hidden="true" />
+          <WhatsAppIcon className="h-4 w-4 shrink-0 text-[#25D366]" />
           <span>Send via WhatsApp</span>
         </button>
       </div>
@@ -227,7 +227,7 @@ export function ContactPage() {
                     </p>
                     <a
                       href={`mailto:${COMPANY.email}`}
-                      className="mt-0.5 block font-medium text-[#111318] underline decoration-[#6251E8]/50 underline-offset-4 hover:text-[#6251E8]"
+                      className="mt-0.5 block break-all font-medium text-[#111318] underline decoration-[#6251E8]/50 underline-offset-4 hover:text-[#6251E8] sm:break-normal"
                     >
                       {COMPANY.email}
                     </a>
@@ -264,9 +264,9 @@ export function ContactPage() {
                 href={whatsappUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="mt-7 flex w-full items-center justify-center gap-2 rounded-full bg-[#111318] px-6 py-3.5 text-sm font-semibold text-white transition-colors hover:bg-[#6251E8]"
+                className="mt-7 flex w-full items-center justify-center gap-2 rounded-full bg-[#111318] px-6 py-3.5 text-sm font-semibold text-white transition-colors hover:bg-[#25D366]"
               >
-                <MessageCircle className="h-4 w-4" aria-hidden="true" />
+                <WhatsAppIcon className="h-4 w-4 shrink-0" />
                 <span>Chat Directly on WhatsApp</span>
               </a>
             </div>
@@ -276,7 +276,7 @@ export function ContactPage() {
                 title="Mahazna International head office map"
                 src={COMPANY.mapEmbed}
                 loading="lazy"
-                className="h-80 w-full border-0"
+                className="h-64 w-full border-0 sm:h-80"
                 referrerPolicy="no-referrer-when-downgrade"
               />
             </div>

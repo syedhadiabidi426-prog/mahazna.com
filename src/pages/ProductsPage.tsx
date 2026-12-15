@@ -28,9 +28,9 @@ function ProductCard({ product }: { product: ProductItem }) {
 
         <dl className="mt-5 divide-y divide-[#E6E8EF] rounded-xl border border-[#E6E8EF] bg-[#F5F6FA] text-xs sm:text-sm">
           {product.specs.map((spec) => (
-            <div key={spec.label} className="flex items-center justify-between gap-4 px-3.5 py-2.5">
+            <div key={spec.label} className="flex flex-wrap items-center justify-between gap-2 px-3.5 py-2.5">
               <dt className="shrink-0 font-semibold text-[#111318]">{spec.label}</dt>
-              <dd className="text-right font-mono text-xs tabular-nums text-[#646873]">
+              <dd className="min-w-0 text-right font-mono text-xs tabular-nums text-[#646873]">
                 {spec.value}
               </dd>
             </div>
@@ -89,7 +89,7 @@ export function ProductsPage() {
 
       <section className="mx-auto max-w-[1280px] px-4 py-12 sm:px-6 lg:px-8 lg:py-16">
         <div
-          className="flex flex-wrap gap-2.5"
+          className="flex flex-wrap gap-2 sm:gap-2.5"
           role="tablist"
           aria-label="Product categories"
         >
@@ -102,7 +102,7 @@ export function ProductsPage() {
                 role="tab"
                 aria-selected={selected}
                 onClick={() => handleSelectCategory(category)}
-                className={`min-h-[42px] rounded-full px-5 py-2 text-sm font-semibold whitespace-nowrap transition-colors ${
+                className={`min-h-[40px] rounded-full px-4 py-2 text-xs font-semibold whitespace-nowrap transition-colors sm:min-h-[42px] sm:px-5 sm:text-sm ${
                   selected
                     ? 'bg-[#111318] text-white'
                     : 'border border-[#E6E8EF] bg-[#F5F6FA] text-[#646873] hover:border-[#111318] hover:text-[#111318]'
