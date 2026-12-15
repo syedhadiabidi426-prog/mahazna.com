@@ -1,0 +1,6 @@
+{
+  "name": "Mahazna International",
+  "description": "FBR & PSW registered import, export, and general trading house in Karachi, Pakistan. Exporting textiles, non-woven bags, and commodities; importing industrial machinery from China.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
